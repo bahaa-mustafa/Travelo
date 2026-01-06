@@ -13,7 +13,7 @@ const CityQuickActions = () => {
       </Link>
 
       <Link
-        to={`/cities/${cityId}/restaurant`}
+        to={`/cities/${cityId}/restaurants`}
         className="border border-teal-500 text-teal-500 px-6 py-3 rounded-lg"
       >
         Explore Restaurants

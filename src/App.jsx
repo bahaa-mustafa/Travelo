@@ -97,7 +97,7 @@ const App = () => {
         { path: "flight-lists/:id/payment", element: <FlightPayment /> },
 
         // search
-        { path: "search", element: <SearchResults /> },
+        
         { path: "loading", element: <LoadingPage /> },
         { path: "modal", element: <Modal /> },
 
@@ -111,7 +111,8 @@ const App = () => {
         // cities & restaurants
         { path: "cities", element: <Cities /> },
         { path: "cities/:cityId", element: <CityDetails /> },
-        { path: "cities/:cityId/restaurant", element: <Restaurant /> },
+        { path: "cities/:cityId/restaurants", element: <SearchResults /> },
+        { path: "cities/:cityId/restaurants/:id", element: <Restaurant /> },
         {
           path: "cities/:cityId/restaurant/menu",
           element: <Menu />,
@@ -131,8 +132,9 @@ const App = () => {
         { path: "cart", element: <Cart /> },
 
         // hotels
+        { path: "cities/:cityId/hotels", element: <SearchResults /> },
         {
-          path: "cities/:cityId/hotels",
+          path: "cities/:cityId/hotels/:id",
           element: <HotelDetailPage1 />,
         },
         { path: "property-details", element: <PropertyDetails /> },

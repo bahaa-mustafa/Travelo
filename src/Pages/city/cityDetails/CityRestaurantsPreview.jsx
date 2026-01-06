@@ -28,7 +28,7 @@ const CityRestaurantsPreview = ({ cityId }) => {
           </h2>
 
           <Link
-            to={`/cities/${cityId}/restaurant`}
+            to={`/cities/${cityId}/restaurants`}
             className="text-teal-500 font-semibold"
           >
             View All
@@ -37,6 +37,10 @@ const CityRestaurantsPreview = ({ cityId }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {restaurants.map((res) => (
+            <Link
+              key={res.id}
+              to={`/cities/${cityId}/restaurants/${res.id}`}
+            >
             <div
               key={res.id}
               className="rounded-xl overflow-hidden shadow hover:shadow-lg transition"
@@ -51,7 +55,8 @@ const CityRestaurantsPreview = ({ cityId }) => {
                 </h3>
               </div>
             </div>
-          ))}
+          </Link>
+        ))}
         </div>
       </div>
     </section>
