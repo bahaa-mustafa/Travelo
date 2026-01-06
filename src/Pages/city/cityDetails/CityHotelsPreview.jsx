@@ -1,30 +1,45 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import axiosClient from "../../../../axiosClient";
 
-const hotels = [
-  {
-    id: 1,
-    name: "Luxury Palace Hotel",
-    price: "$120 / night",
-    image:
-      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWx8ZW58MHwwfDB8fHww",
-  },
-  {
-    id: 2,
-    name: "Sea View Resort",
-    price: "$90 / night",
-    image:
-      "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aG90ZWx8ZW58MHwwfDB8fHww",
-  },
-  {
-    id: 3,
-    name: "Urban Stay",
-    price: "$70 / night",
-    image:
-      "https://plus.unsplash.com/premium_photo-1687960116497-0dc41e1808a2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGhvdGVsfGVufDB8MHwwfHx8MA%3D%3D",
-  },
-];
+// const hotels = [
+//   {
+//     id: 1,
+//     name: "Luxury Palace Hotel",
+//     price: "$120 / night",
+//     image:
+//       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWx8ZW58MHwwfDB8fHww",
+//   },
+//   {
+//     id: 2,
+//     name: "Sea View Resort",
+//     price: "$90 / night",
+//     image:
+//       "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aG90ZWx8ZW58MHwwfDB8fHww",
+//   },
+//   {
+//     id: 3,
+//     name: "Urban Stay",
+//     price: "$70 / night",
+//     image:
+//       "https://plus.unsplash.com/premium_photo-1687960116497-0dc41e1808a2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGhvdGVsfGVufDB8MHwwfHx8MA%3D%3D",
+//   },
+// ];
 
 const CityHotelsPreview = ({ cityId }) => {
+  const [hotels, setHotels] = useState([]);
+  useEffect(() => {
+    axiosClient.get("/hotel/all")
+      .then((response) => {
+        console.log(response);
+        const filteredHotels = response.data.filter(hotel => hotel.cityId !== parseInt(cityId));
+        console.log(filteredHotels);
+        setHotels(filteredHotels);
+      })
+      .catch((error) => {
+        console.error("Error fetching hotels:", error);
+      });
+  }, [cityId]);
   return (
     <section className="max-w-7xl mx-auto px-10 mt-24">
       <div className="flex justify-between mb-8">
