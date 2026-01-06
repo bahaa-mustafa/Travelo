@@ -78,7 +78,7 @@ const Navbar = () => {
                   Cities
                 </NavLink>
               </li>
-              <li>
+              {/* <li>
                 <NavLink
                   to={"restaurant"}
                   className={({ isActive }) =>
@@ -92,7 +92,7 @@ const Navbar = () => {
                 >
                   Restaurant
                 </NavLink>
-              </li>
+              </li> */}
               <li>
                 <NavLink
                   to={"tickets"}
@@ -108,7 +108,7 @@ const Navbar = () => {
                   Tickets
                 </NavLink>
               </li>
-              <li>
+              {/* <li>
                 <NavLink
                   to={"Hotels"}
                   className={({ isActive }) =>
@@ -122,7 +122,7 @@ const Navbar = () => {
                 >
                   Hotel
                 </NavLink>
-              </li>
+              </li> */}
 
               <li>
                 <NavLink
@@ -225,7 +225,7 @@ const Navbar = () => {
                   Cities
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   to={"restaurant"}
                   className="px-2 py-1 hover:text-accent transition main-font  font-medium text-[20px]"
@@ -233,7 +233,7 @@ const Navbar = () => {
                 >
                   Restaurant
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link
                   to={"tickets"}
@@ -243,7 +243,7 @@ const Navbar = () => {
                   Tickets
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   to={"Hotels"}
                   className="px-2 py-1 hover:text-accent transition main-font  font-medium text-[20px]"
@@ -251,7 +251,7 @@ const Navbar = () => {
                 >
                   Hotel
                 </Link>
-              </li>
+              </li> */}
 
               <li>
                 <Link
