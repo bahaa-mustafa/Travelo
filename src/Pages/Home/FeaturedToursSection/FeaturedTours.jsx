@@ -48,9 +48,9 @@ const FeaturedTours = () => {
           </p>
         </div>
 
-        <div>
+        {/* <div>
           <FiltersBar />
-        </div>
+        </div> */}
       </div>
 
       {loading ? (
