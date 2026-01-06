@@ -70,7 +70,8 @@ const CitiesGrid = ({ filters }) => {
         {filteredCities.map((city) => (
           <Link
             key={city.id}
-            to={`/cities/${city.name}`}
+            to={`/cities/${city.name.toLowerCase()}`}
+            state={{id: city.id}}
             className="rounded-xl overflow-hidden shadow hover:shadow-xl transition"
           >
             <img

@@ -1,4 +1,4 @@
-import { Outlet, useParams } from "react-router-dom";
+import { Outlet, useLocation, useParams } from "react-router-dom";
 import CityQuickActions from "./CityQuickActions";
 import CityHero from "./CityHero";
 import CityHotelsPreview from "./CityHotelsPreview";
@@ -7,9 +7,12 @@ import CityRestaurantsPreview from "./CityRestaurantsPreview";
 function CityDetails() {
   const { cityId } = useParams();
 
+  const{state} = useLocation();
+  const id = state?.id;
+
   return (
     <>
-      <CityHero cityId={cityId} />
+      <CityHero cityId={cityId} id={id} />
 
       <CityQuickActions cityId={cityId} />
 

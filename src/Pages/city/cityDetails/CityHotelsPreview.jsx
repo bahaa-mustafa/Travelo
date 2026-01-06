@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import axiosClient from "../../../../axiosClient";
+import { tr } from "zod/v4/locales";
+import SkeletonCard from "./../../../components/common/SkeletonCard";
 
 // const hotels = [
 //   {
@@ -28,18 +30,29 @@ import axiosClient from "../../../../axiosClient";
 
 const CityHotelsPreview = ({ cityId }) => {
   const [hotels, setHotels] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    axiosClient.get("/hotel/all")
+    axiosClient
+      .get("/hotel/all")
       .then((response) => {
         console.log(response);
-        const filteredHotels = response.data.filter(hotel => hotel.cityId !== parseInt(cityId));
+        const filteredHotels = response.data.filter(
+          (hotel) => hotel.cityId !== parseInt(cityId)
+        );
         console.log(filteredHotels);
         setHotels(filteredHotels);
       })
       .catch((error) => {
         console.error("Error fetching hotels:", error);
       });
-  }, [cityId]);
+  }, []);
+
+  useEffect(() => {
+    if (hotels.length > 0) {
+      setLoading(false);
+    }
+  }, [hotels]);
+
   return (
     <section className="max-w-7xl mx-auto px-10 mt-24">
       <div className="flex justify-between mb-8">
@@ -53,23 +66,31 @@ const CityHotelsPreview = ({ cityId }) => {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {hotels.map((hotel) => (
-          <Link to={`/cities/${cityId}/hotels/${hotel.id}`}>
-            <div
-              key={hotel.id}
-              className="rounded-xl overflow-hidden shadow hover:shadow-lg transition"
-            >
-              <img src={hotel.image} className="h-56 w-full object-cover" />
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <SkeletonCard />
+          <SkeletonCard />
+          <SkeletonCard />
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {hotels.map((hotel) => (
+            <Link to={`/cities/${cityId}/hotels/${hotel.id}`}>
+              <div
+                key={hotel.id}
+                className="rounded-xl overflow-hidden shadow hover:shadow-lg transition"
+              >
+                <img src={hotel.image} className="h-56 w-full object-cover" />
 
-              <div className="p-4">
-                <h3 className="font-bold text-lg">{hotel.name}</h3>
-                <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                <div className="p-4">
+                  <h3 className="font-bold text-lg">{hotel.name}</h3>
+                  <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                </div>
               </div>
-            </div>
-          </Link>
-        ))}
-      </div>
+            </Link>
+          ))}
+        </div>
+      )}
     </section>
   );
 };
