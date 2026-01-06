@@ -4,15 +4,21 @@ import google from "/assets/images/google-icon.png";
 import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../../api/authApi";
+import { useState } from "react";
+
 
 export default function Login() {
   const navigate = useNavigate(); 
-
-  const handleLogin = async (data) => {
-  try {
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+  const handleLogin = async (e) => {
+    e.preventDefault();
+   
+    try {
     const res = await loginUser({
-      email: data.email,
-      password: data.password,
+      email,
+      password,
       rememberMe: true,
     });
 
@@ -62,6 +68,8 @@ export default function Login() {
                 <label className="block mb-1">Email</label>
                 <input
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="john.doe@gmail.com"
                   className="w-full p-2 border border-gray-400 rounded-md"
                 />
@@ -71,6 +79,8 @@ export default function Login() {
                 <label className="block mb-1">Password</label>
                 <input
                   type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   className="w-full p-2 border border-gray-400 rounded-md"
                 />
@@ -91,11 +101,12 @@ export default function Login() {
               </div>
 
               <button
-                type="submit" 
-                className="mt-4 p-2 text-lg font-medium rounded-md text-white bg-[#29bbac] hover:bg-[#22a39a]"
-              >
-                Login
-              </button>
+              type="submit"
+              disabled={!email || !password}
+              className="mt-4 p-2 text-lg font-medium rounded-md text-white bg-[#29bbac] hover:bg-[#22a39a] disabled:opacity-50"
+            >
+              Login
+            </button>
             </form>
 
             <p className="mt-6 text-sm">

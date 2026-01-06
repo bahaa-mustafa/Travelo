@@ -64,11 +64,11 @@ export default function SignUpHotelForm() {
     await registerHotel({
       hotelId: 0,
       hotelName: data.hotelName,
-      fullHotelAddress: data.address,
-      responsiblePersonName: data.manager,
+      fullHotelAddress: data.fullAddress,
+      responsiblePersonName: data.responsibleName,
       phoneNumber: data.phone,
       country: data.country,
-      adminEmail: data.email,
+   adminEmail: data.adminEmail,
       password: data.password,
       confirmPassword: data.confirmPassword,
     });
@@ -76,6 +76,7 @@ export default function SignUpHotelForm() {
     navigate("/login");
   } catch (err) {
     console.log(err.response?.data);
+    alert("Error: " + JSON.stringify(err.response?.data));
   }
 };
 
