@@ -1,11 +1,14 @@
 import { useState } from "react";
 import CitiesGrid from "./CitiesGrid";
 import CitiesHero from "./CitiesHero";
-import CitiesFilter from './CitiesFilter';
+import CitiesFilter from "./CitiesFilter";
+import { useSearchParams } from "react-router-dom";
 
 function Cities() {
+  const [searchParams] = useSearchParams();
+  const initialSearch = searchParams.get("search") || "";
   const [filters, setFilters] = useState({
-    search: "",
+    search: initialSearch,
     minHotels: "",
   });
 

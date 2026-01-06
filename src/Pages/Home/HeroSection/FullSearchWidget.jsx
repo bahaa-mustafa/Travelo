@@ -16,14 +16,11 @@ const FullSearchWidget = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log("Starting Search for:", searchQuery);
+    // console.log("Starting Search for:", searchQuery);
 
-    // ****************************************************
+    if (!searchQuery.trim()) return;
 
-    //  استدعاء دالة API لجلب بيانات الفنادق باستخدام searchQuery
-    // ****************************************************
-
-    navigate("search", {});
+    navigate(`/cities?search=${encodeURIComponent(searchQuery)}`);
   };
 
   return (
@@ -37,7 +34,9 @@ const FullSearchWidget = () => {
           name="hotelName"
           placeholder="Enter city name"
           value={searchQuery}
-          onChange={handleInputChange}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+          }}
           className="grow p-3 md:p-4 text-gray-700 bg-transparent focus:outline-none placeholder-gray-400 text-lg ml-3 md:ml-4"
         />
 
