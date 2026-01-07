@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchHotels } from "../../../redux/Slice/Hotel/fetchHotels";
+import { useNavigate } from "react-router-dom"; 
 
 export default function Recommendation() {
+ const navigate = useNavigate();
  const dispatch = useDispatch();
   const { hotels, loading, error } = useSelector((state) => state.hotel);
   useEffect(() => {
@@ -40,21 +42,20 @@ export default function Recommendation() {
         <p className="text-gray-700 mt-6">No hotels found.</p>
       )}
 
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {hotels.map((hotel) => (
-            <div
-              key={hotel.id}
-              className="bg-white rounded-xl border shadow-sm overflow-hidden"
-            >
+          {hotels
+          .slice() // نعمل نسخة حتى لا نغير الـ state الأصلي
+          .sort((a, b) => b.rating - a.rating) // ترتيب من الأعلى إلى الأقل
+          .map((hotel) => (
+            <div key={hotel.id} className="bg-white rounded-xl border shadow-sm overflow-hidden">
               <div className="relative">
                 <img 
-                src={hotel.imageUrl} 
-                alt={hotel.name}
-                className="w-full h-60 object-cover" 
+                  src={hotel.imageUrl} 
+                  alt={hotel.name}
+                  className="w-full h-60 object-cover" 
                 />
                 <div className="absolute top-4 right-4 bg-white px-3 py-1 rounded-lg text-sm font-semibold">
-                  ⭐ {hotel.rating || 0}
+                  ⭐ {hotel.rating}
                 </div>
               </div>
 
@@ -64,13 +65,16 @@ export default function Recommendation() {
                 <p className="text-gray-600 text-sm mt-1">{hotel.description}</p>
                 <div className="flex justify-between items-center mt-4">
                   <span className="font-bold">{hotel.price}</span>
-                  <button className="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm">
+                  <button 
+                    onClick={() => navigate(`/property-details`)}
+                    className="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm">
                     Book Now
                   </button>
                 </div>
               </div>
             </div>
-          ))}
+        ))}
+
         </div>
       </div>
     </>
