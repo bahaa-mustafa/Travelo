@@ -67,7 +67,7 @@ const Modal = lazy(() => import("./components/Search/Modal.jsx"));
 
 // hotel
 const HotelDetailPage1 = lazy(() =>
-  import("./components/HotelDetail/HotelDetailPage1.jsx")
+  import("./Pages/Hotel/HotelDetailPage1.jsx")
 );
 const PropertyDetails = lazy(() =>
   import("./components/HotelDetail/PropertyDetails.jsx")
