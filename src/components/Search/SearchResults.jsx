@@ -361,7 +361,7 @@ console.log("HOTELS HERE:", hotels);
       </div>
 
       <div className="flex gap-6">
-        <div className="w-80 flex-shrink-0">
+        <div className="w-80 shrink-0">
           <FilterSidebar showMap={showMap} setShowMap={setShowMap} />
         </div>
 

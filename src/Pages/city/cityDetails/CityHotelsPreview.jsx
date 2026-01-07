@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import axiosClient from "../../../../axiosClient";
 import { tr } from "zod/v4/locales";
 import SkeletonCard from "./../../../components/common/SkeletonCard";
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, FreeMode } from 'swiper/modules';
+
+import "swiper/css";
+import "swiper/css/free-mode";
 
 // const hotels = [
 //   {
@@ -73,23 +78,40 @@ const CityHotelsPreview = ({ cityId }) => {
           <SkeletonCard />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <Swiper
+          modules={[Autoplay, FreeMode]}
+          slidesPerView="auto"
+          spaceBetween={24}
+          freeMode={true}
+          loop={true}
+          speed={6000}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          className="w-full"
+        >
           {hotels.map((hotel) => (
-            <Link to={`/cities/${cityId}/hotels/${hotel.id}`}>
-              <div
-                key={hotel.id}
-                className="rounded-xl overflow-hidden shadow hover:shadow-lg transition"
-              >
-                <img src={hotel.image} className="h-56 w-full object-cover" />
+            <SwiperSlide key={hotel.id} className="w-80!">
+              <Link to={`/cities/${cityId}/hotels/${hotel.id}`}>
+                <div className="rounded-xl overflow-hidden shadow hover:shadow-lg transition bg-white">
+                  <img
+                    src={hotel.imageUrl}
+                    alt={hotel.name}
+                    className="h-56 w-full object-cover"
+                  />
 
-                <div className="p-4">
-                  <h3 className="font-bold text-lg">{hotel.name}</h3>
-                  <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                  <div className="p-4">
+                    <h3 className="font-bold text-lg">{hotel.name}</h3>
+                    <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       )}
     </section>
   );
