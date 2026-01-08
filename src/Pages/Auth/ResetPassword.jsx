@@ -5,7 +5,7 @@ import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { resetPassword } from "../../../../api/authApi";
+import { resetPassword } from "../../api/authApi";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
