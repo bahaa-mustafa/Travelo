@@ -32,9 +32,9 @@ const Review = () => {
             </p>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2 w-full">
             {/* First Testimonial */}
-            <div className="w-96 h-96 md:h-80 bg-[#E4E6E8] rounded-2xl">
+            <div className="w-full max-w-sm h-auto min-h-[20rem] md:h-80 bg-[#E4E6E8] rounded-2xl">
               <div className="flex items-center justify-between p-4">
                 <div className="flex items-center ">
                   <img src={author1} alt="" className="w-16 mt-4 ml-4" />
@@ -65,7 +65,7 @@ const Review = () => {
             </div>
 
             {/* second Testimonial */}
-            <div className="w-96 h-96  md:h-80 bg-[#E4E6E8] rounded-2xl">
+            <div className="w-full max-w-sm h-auto min-h-[20rem] md:h-80 bg-[#E4E6E8] rounded-2xl">
               <div className="flex items-center justify-between p-4">
                 <div className="flex items-center ">
                   <img src={author2} alt="" className="w-16 mt-4 ml-4" />

@@ -6,7 +6,7 @@ import FlightOverCard from "./FlightOverCard";
 
 const FlightOver = () => {
   return (
-    <section className="px-24">
+    <section className="px-4 md:px-24">
         <div>
           <h2 className="text-3xl md:text-5xl font-bold mb-5">
             Flight Offer Deals
