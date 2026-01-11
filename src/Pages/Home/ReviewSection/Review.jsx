@@ -9,7 +9,7 @@ import { FaRegStar } from "react-icons/fa";
 const Review = () => {
   return (
     <section className="bg-teal-100 ">
-      <div className="w-[90%] mx-auto md:h-[500px] ">
+      <div className="w-[90%] mx-auto md:h-auto py-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 pt-10 gap-6 my-12">
           <div className="my-6 ">
             <div className="flex items-center">
@@ -32,9 +32,9 @@ const Review = () => {
             </p>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2 w-full">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2 w-full z-10 h-full">
             {/* First Testimonial */}
-            <div className="w-full max-w-sm h-auto min-h-[20rem] md:h-80 bg-[#E4E6E8] rounded-2xl">
+            <div className="w-full max-w-sm h-auto min-h-[20rem] py-2 md:h-80 bg-[#E4E6E8] rounded-2xl">
               <div className="flex items-center justify-between p-4">
                 <div className="flex items-center ">
                   <img src={author1} alt="" className="w-16 mt-4 ml-4" />
@@ -56,7 +56,7 @@ const Review = () => {
                 </div>
               </div>
 
-              <p className="text-[#737373] text-sm font-normal p-10 md:p-5 overflow-hidden">
+              <p className="text-[#737373] text-[11px] font-normal p-10 md:p-5 overflow-hidden">
                 I've been using the hotel booking system for several years now,
                 and it's become my go-to platform for planning my trips. The
                 interface is user-friendly, and I appreciate the detailed
@@ -87,7 +87,7 @@ const Review = () => {
                 </div>
               </div>
 
-              <p className="text-[#737373] text-sm font-normal p-10 md:p-5  overflow-hidden">
+              <p className="text-[#737373] text-[11px] font-normal p-10 md:p-5  overflow-hidden">
                 I had a last-minute business trip, and the hotel booking system
                 came to the rescue. I was able to find a high-quality hotel in
                 no time and even got a great deal on the room. The confirmation
