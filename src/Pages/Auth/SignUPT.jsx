@@ -58,36 +58,44 @@ const onSubmit = async (data) => {
     });
 
     setTimeout(() => navigate("/login"), 2000);
+} catch (error) {
+  // 1. استخراج الرسالة من السيرفر
+  const backendErrors = error.response?.data;
+  const errorMessage = typeof backendErrors === 'string' ? backendErrors : JSON.stringify(backendErrors);
 
-  } } catch (error) {
-    console.log("Full Error:", error); // أضيفي هذا السطر لفحص الخطأ في الـ Console
+  // 2. فحص إذا كان الخطأ متعلق بالإيميل أو اسم المستخدم)
+  if (errorMessage.toLowerCase().includes("email") || errorMessage.toLowerCase().includes("username")) {
+    setError("email", {
+      type: "manual",
+      message: "هذا البريد الإلكتروني مسجل بالفعل أو غير صالح",
+    });
+    return;
+  }
 
-    const backendErrors = error.response?.data;
+  // 3. فحص إذا كان الخطأ متعلق برقم الهاتف
+  if (errorMessage.toLowerCase().includes("phone")) {
+    setError("phone", {
+      type: "manual",
+      message: "رقم الهاتف هذا مستخدم من قبل",
+    });
+    return;
+  }
 
-    if (backendErrors && Array.isArray(backendErrors)) {
-        backendErrors.forEach(err => {
-            if (err.code === "DuplicateUserName" || err.code === "DuplicateEmail") {
-                setError("email", { type: "backend", message: "This email is already registered." });
-            } else if (err.code === "DuplicatePhone") {
-                setError("phone", { type: "backend", message: "Phone number already exists." });
-            } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'خطأ في البيانات',
-                    text: err.description || "حدث خطأ ما",
-                });
-            }
-        });
-    } else {
-        // هذا الجزء سيضمن ظهور رسالة حتى لو لم يكن الخطأ مصفوفة من السيرفر
-        Swal.fire({
-            icon: 'error',
-            title: 'عذراً',
-            text: backendErrors?.message || error.message || "فشل الاتصال بالسيرفر",
-        });
-    }
+  // 4. معالجة المصفوفة (Array) إذا كان الـ Backend يرسلها بهذا الشكل
+  if (Array.isArray(backendErrors)) {
+    backendErrors.forEach((err) => {
+      const field = err.code?.toLowerCase().includes("phone") ? "phone" : "email";
+      setError(field, { type: "manual", message: err.description });
+    });
+    return;
+  }
 
-};
+  // أي خطأ آخر
+  setError("email", {
+    type: "manual",
+    message: "حدث خطأ ما، يرجى المحاولة مرة أخرى",
+  });
+}
 
   return (
     <div className="flex flex-row gap-24 mt-[5px]">
@@ -110,7 +118,7 @@ const onSubmit = async (data) => {
           <div className="flex flex-col">
             <label htmlFor="email">Email</label>
             <input {...register("email")} />
-            {errors.email && <p className="text-red-500">{errors.email.message}</p>}
+          {errors.email && <p className="text-red-500">{errors.email.message}</p>}
           </div>
           {/* Phone */}
           <div className="flex flex-col">
@@ -140,4 +148,5 @@ const onSubmit = async (data) => {
       </div>
     </div>
   );
+}
 }
