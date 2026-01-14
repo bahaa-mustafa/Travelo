@@ -73,6 +73,8 @@ const PropertyDetails = lazy(() =>
   import("./components/HotelDetail/PropertyDetails.jsx")
 );
 const Mapp = lazy(() => import("./components/HotelDetail/map.jsx"));
+import VerifyPasswordCode from './Pages/Auth/VerifyPasswordCode';
+import { Toaster } from "react-hot-toast";
 
 // loader
 const Loader = () => (
@@ -154,6 +156,7 @@ const App = () => {
     { path: "login", element: <Login /> },
     { path: "forget-password", element: <ForgetPassword /> },
     { path: "reset-password", element: <ResetPassword /> },
+    { path: "verify-password", element: <VerifyPasswordCode /> },
 
     // profile
     {
@@ -185,6 +188,7 @@ const App = () => {
 
   return (
     <Suspense fallback={<Loader />}>
+      <Toaster position="top-right" reverseOrder={false} />
       <RouterProvider router={router} />
     </Suspense>
   );
