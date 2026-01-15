@@ -44,9 +44,9 @@ const HowItWork = () => {
           Competitive fares for your route-specific searches.
         </p>
 
-        <div className="flex items-start mt-16">
+        <div className="flex flex-col md:flex-row items-center md:items-center mt-16 gap-10">
           {/* left side */}
-          <div className="flex flex-col me-3 pe-3 w-1/2">
+          <div className="flex flex-col w-full md:w-1/2">
             <img
               src={workImg1}
               alt="workImg1"
@@ -58,23 +58,23 @@ const HowItWork = () => {
                 alt="workImg2"
                 className="w-1/2 rounded-2xl me-6"
               />
-              <div className="relative">
+              <div className="relative w-1/2">
                 <img
                   src={workImg3}
                   alt="workImg3"
-                  className="w-full rounded-2xl"
+                  className="w-full rounded-2xl bg-white"
                 />
                 <img
                   src="/assets/icons/wavy.png"
                   alt=""
-                  className="absolute bottom-0 translate-y-3/4 translate-x-20"
+                  className="absolute bottom-[-20%] right-[-10%] z-[-1]"
                 />
               </div>
             </div>
           </div>
 
           {/* right side */}
-          <div className="flex flex-col w-1/2 ">
+          <div className="flex flex-col w-full md:w-1/2">
             {data.map((item) => (
               <CartDetails
                 key={item.title}

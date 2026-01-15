@@ -5,7 +5,7 @@ import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { resetPassword } from "../../../../api/authApi";
+import { resetPassword } from "../../api/authApi";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -44,7 +44,7 @@ const ResetPassword = () => {
           <div className="py-20">
             <div className="flex items-center gap-2">
               <p className="text-4xl md:text-6xl logo-font">Travel</p>
-              <img className="w-[50px] h-[46px]" src={logo} />
+              <img className="w-12.5 h-11.5" src={logo} />
             </div>
 
             <div>
@@ -101,7 +101,7 @@ const ResetPassword = () => {
           </div>
 
           {/* Right side */}
-          <div className="hidden md:block w-[616px] h-[816px] py-20">
+          <div className="hidden md:block w-154 h-204 py-20">
             <img
               src={ForgetImg}
               alt="forgetpassword Image"

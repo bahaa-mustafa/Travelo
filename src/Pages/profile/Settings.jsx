@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import Dropdown from "../../Components/profile/Dropdown";
+import Dropdown from "../../components/profile/Dropdown";
 const currencies = [
     "$ U.S. dollar",
     "£ Pound sterling",

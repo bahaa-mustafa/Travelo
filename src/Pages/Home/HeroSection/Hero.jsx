@@ -4,7 +4,7 @@ import hero from "../../../assets/img/hero.jpg"
 
 const Hero = () => {
   return (
-    <section className="relative flex items-center justify-center h-[80vh] hero-bg " style={{backgroundImage: `url(${hero})`}}>
+    <section className="relative flex items-center justify-center min-h-[80vh] hero-bg pb-20 md:pb-0" style={{backgroundImage: `url(${hero})`}}>
       <div className="absolute inset-0 bg-black/20"></div>
       <motion.div
         initial={{ opacity: 0, y: 40 }}

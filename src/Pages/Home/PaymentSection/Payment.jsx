@@ -74,13 +74,30 @@ const Payment = () => {
             <div>
               <div class="rounded-lg overflow-hidden shadow-lg aspect-square ">
                 <img
+                  src={Img3}
+                  alt="Mountain Scenery with Pagoda"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-300"
+                />
+              </div>
+
+              <div class="rounded-lg overflow-hidden shadow-lg row-span-2 mt-4">
+                <img
+                  src={Img4}
+                  alt="Two girls sitting on cliff rocks"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-300"
+                />
+              </div>
+            </div>
+            <div>
+              <div class="rounded-lg overflow-hidden shadow-lg aspect-square ">
+                <img
                   src={Img1}
                   alt="Mountain Scenery with Pagoda"
                   class="w-full h-full object-cover hover:scale-105 transition duration-300"
                 />
               </div>
 
-              <div class="rounded-lg overflow-hidden shadow-lg row-span-2">
+              <div class="rounded-lg overflow-hidden shadow-lg row-span-2 mt-4">
                 <img
                   src={Img2}
                   alt="Two girls sitting on cliff rocks"
@@ -89,7 +106,7 @@ const Payment = () => {
               </div>
             </div>
 
-            <div>
+            {/* <div>
               <div class="rounded-lg overflow-hidden shadow-lg aspect-4/3 sm:aspect-square mb-10">
                 <img
                   src={Img3}
@@ -105,7 +122,7 @@ const Payment = () => {
                   class="w-full h-full object-cover hover:scale-105 transition duration-300"
                 />
               </div>
-            </div>
+            </div> */}
 
 
           </div>

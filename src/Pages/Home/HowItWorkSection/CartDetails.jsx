@@ -5,7 +5,8 @@ function CartDetails({ icon, title, desc, color }) {
   return (
     <>
       <div
-        className={`flex bg-[${color}] mb-9 items-start py-9 px-7 rounded-2xl`}
+        className={`flex mb-9 items-start py-9 px-7 rounded-2xl`}
+        style={{ backgroundColor: color }}
       >
         <div className=" w-16 h-16 me-4">
           <img
