@@ -9,8 +9,8 @@ export default function VerifyPasswordCode() {
   return (
     <AuthContainer>
       <div className="flex justify-center gap-10 xl:gap-24 py-5 lg:py-16">
-        <div className="flex flex-col gap-4 lg:gap-10 w-[520px] max-w-full">
-          <div className="flex flex-col gap-[18px]">
+        <div className="flex flex-col gap-4 lg:gap-10 w-130 max-w-full">
+          <div className="flex flex-col gap-4.5">
             <Logo />
           </div>
           <div className="space-y-4">

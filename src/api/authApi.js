@@ -1,24 +1,26 @@
-import axios from 'axios';
-const API = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL,
-    headers: {
-        'Content-Type': 'application/json',
-    },
-});
+import axios from '../../axiosClient';
 
 // ================= Tourist Register =================
-export const registerTourist = (formData) => 
-    API.post('/api/Auth/register/tourist', formData);
+export const registerTourist = (formData) =>
+  axios.post('/Auth/register', formData);
+
 // ================= Hotel Register =================
-export const registerHotel = (formData) => 
-    API.post('/api/Auth/register/hotel', formData);
+export const registerHotel = (formData) =>
+  axios.post('/Auth/register', formData);
+
 // ================= Login =================
 export const loginUser = (data) =>
-  API.post("/api/Auth/login", data);
+  axios.post('/Auth/login', data);
+
+// ================= Change Password =================
+export const changePassword = (data) =>
+  axios.patch('/Auth/change-password', data);
 
 // ================= Forget Password =================
 export const forgetPassword = (data) =>
-  API.post("/api/Auth/forget-password", data);
+  axios.post('/Auth/forgot-password', {
+    email: data.email,
+  });
 
 // ================= Change Password =================
 export const changePassword = (data) =>
@@ -26,8 +28,8 @@ export const changePassword = (data) =>
 
 // ================= Verify Code =================
 export const verifyCode = (data) =>
-  API.post("/api/Auth/verify-code", data);
+  axios.post('/Auth/verify-code', data);
 
 // ================= Reset Password =================
 export const resetPassword = (data) =>
-  API.post("/api/Auth/reset-password", data);
+  axios.post('/Auth/reset-password', data);

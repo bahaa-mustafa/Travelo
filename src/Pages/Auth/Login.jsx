@@ -49,16 +49,6 @@ const [password, setPassword] = useState("");
               Login to access your Globe account
             </p>
 
-            {/* Account Type */}
-            <div className="flex gap-4 mb-6">
-              <button type="button" className="px-6 py-2 border rounded-md font-medium hover:bg-gray-100">
-                Tourist
-              </button>
-              <button type="button" className="px-6 py-2 border rounded-md font-medium hover:bg-gray-100">
-                Hotel
-              </button>
-            </div>
-
             {/* Form */}
             <form
               onSubmit={handleLogin}

@@ -4,61 +4,94 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CustomInputField from "../../../../components/common/CustomInputField";
 import { registerTourist } from "../../../../api/authApi";
+import Swal from "sweetalert2";
+
 // ================= Zod Schema =================
 const signUpTouristSchema = z
   .object({
-    name: z.string().min(3, { message: "Name must be at least 3 characters long" }),
-    email: z.string().email({ message: "Invalid email address" }),
-    phone: z.string().min(10, { message: "Phone number must be at least 10 characters long" }),
-    password: z.string().min(8, { message: "Password must be at least 8 characters long" }),
-    confirmPassword: z.string().min(8, { message: "Confirm password must be at least 8 characters long" }),
-    policy: z.boolean().refine((val) => val, { message: "You must agree to the terms and conditions" }),
+    name: z.string().min(3),
+    email: z.string().email(),
+    phone: z.string().min(10),
+    password: z.string().min(8),
+    confirmPassword: z.string().min(8),
+    policy: z.boolean().refine((val) => val),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
 
-// ================= Form Component =================
 export default function SignUpTouristForm() {
   const navigate = useNavigate();
-
-  const { register, handleSubmit, formState: { errors } } = useForm({
-    mode: "onChange",
+  const { register, handleSubmit, setError, formState: { errors } } = useForm({
     resolver: zodResolver(signUpTouristSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      password: "",
-      confirmPassword: "",
-      policy: false,
-    },
+    mode: "onChange",
   });
 
   const onSubmit = async (data) => {
     try {
-      // map البيانات حسب API
       const payload = {
         userName: data.name,
         email: data.email,
         phoneNumber: data.phone,
         password: data.password,
         confirmPassword: data.confirmPassword,
+        clientUri: "http://localhost:5173"
       };
 
-      const response = await registerTourist(payload);
-      console.log("Registration successful:", response.data);
+      await registerTourist(payload);
 
-      // بعد التسجيل، تحويل المستخدم لصفحة تسجيل الدخول
-      navigate("/login");
-    } catch (error) {
-  if (error.response) {
-    console.error("Server Error:", error.response.data);
-  } else {
-    console.error("Network or other error:", error.message);
-  }
-}
+      Swal.fire({
+        icon: "success",
+        title: "Registration Successful!",
+        text: "Redirecting to login...",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
+      setTimeout(() => navigate("/login"), 2000);
+    } catch (err) {
+
+      // 🔹 التعديل الوحيد هنا 👇
+      console.log("STATUS:", err.response?.status);
+      console.log("SERVER ERROR DATA:", err.response?.data);
+
+      const backendErrors = err.response?.data;
+
+      if (!backendErrors) {
+        setError("email", {
+          type: "manual",
+          message: "حدث خطأ في الاتصال بالسيرفر، حاولي مرة أخرى",
+        });
+        return;
+      }
+
+      const errorMessage =
+        typeof backendErrors === "string"
+          ? backendErrors.toLowerCase()
+          : JSON.stringify(backendErrors).toLowerCase();
+
+      if (errorMessage.includes("email") || errorMessage.includes("username")) {
+        setError("email", {
+          type: "manual",
+          message: "هذا البريد الإلكتروني مسجل بالفعل أو غير صالح",
+        });
+        return;
+      }
+
+      if (errorMessage.includes("phone")) {
+        setError("phone", {
+          type: "manual",
+          message: "رقم الهاتف هذا مستخدم من قبل",
+        });
+        return;
+      }
+
+      setError("email", {
+        type: "manual",
+        message: "حدث خطأ ما، يرجى المحاولة مرة أخرى",
+      });
+    }
   };
 
   return (

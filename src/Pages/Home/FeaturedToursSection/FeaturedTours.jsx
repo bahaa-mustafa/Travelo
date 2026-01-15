@@ -56,9 +56,9 @@ const FeaturedTours = () => {
       {loading ? (
         <p className="px-10 flex gap-5">
           <SkeletonCard />
-          <SkeletonCard />
-          <SkeletonCard />
-          <SkeletonCard />
+          <SkeletonCard className="hidden sm:block" />
+          <SkeletonCard className="hidden md:block" />
+          <SkeletonCard className="hidden lg:block" />
         </p>
       ) : (
         <div className="px-10">
