@@ -20,6 +20,10 @@ export const loginUser = (data) =>
 export const forgetPassword = (data) =>
   API.post("/api/Auth/forget-password", data);
 
+// ================= Change Password =================
+export const changePassword = (data) =>
+  API.patch("/api/Auth/change-password", data);
+
 // ================= Verify Code =================
 export const verifyCode = (data) =>
   API.post("/api/Auth/verify-code", data);
