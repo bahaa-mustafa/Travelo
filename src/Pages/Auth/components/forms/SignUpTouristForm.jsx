@@ -36,7 +36,7 @@ export default function SignUpTouristForm() {
         phoneNumber: data.phone,
         password: data.password,
         confirmPassword: data.confirmPassword,
-        clientUri: "http://localhost:5173"   
+        clientUri: "http://localhost:5173"
       };
 
       await registerTourist(payload);
@@ -51,48 +51,49 @@ export default function SignUpTouristForm() {
 
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
-        console.log("SERVER ERROR DATA:", err.response?.data);
 
-  const backendErrors = err.response?.data;
+      // 🔹 التعديل الوحيد هنا 👇
+      console.log("STATUS:", err.response?.status);
+      console.log("SERVER ERROR DATA:", err.response?.data);
 
-  // لو ما في رسالة من السيرفر
-  if (!backendErrors) {
-    setError("email", {
-      type: "manual",
-      message: "حدث خطأ في الاتصال بالسيرفر، حاولي مرة أخرى",
-    });
-    return;
-  }
+      const backendErrors = err.response?.data;
 
-  // تحويل الرسالة لنص آمن
-  const errorMessage =
-    typeof backendErrors === "string"
-      ? backendErrors.toLowerCase()
-      : JSON.stringify(backendErrors).toLowerCase();
+      if (!backendErrors) {
+        setError("email", {
+          type: "manual",
+          message: "حدث خطأ في الاتصال بالسيرفر، حاولي مرة أخرى",
+        });
+        return;
+      }
 
-  if (errorMessage.includes("email") || errorMessage.includes("username")) {
-    setError("email", {
-      type: "manual",
-      message: "هذا البريد الإلكتروني مسجل بالفعل أو غير صالح",
-    });
-    return;
-  }
+      const errorMessage =
+        typeof backendErrors === "string"
+          ? backendErrors.toLowerCase()
+          : JSON.stringify(backendErrors).toLowerCase();
 
-  if (errorMessage.includes("phone")) {
-    setError("phone", {
-      type: "manual",
-      message: "رقم الهاتف هذا مستخدم من قبل",
-    });
-    return;
-  }
+      if (errorMessage.includes("email") || errorMessage.includes("username")) {
+        setError("email", {
+          type: "manual",
+          message: "هذا البريد الإلكتروني مسجل بالفعل أو غير صالح",
+        });
+        return;
+      }
 
-  // خطأ عام
-  setError("email", {
-    type: "manual",
-    message: "حدث خطأ ما، يرجى المحاولة مرة أخرى",
-  });
-}
+      if (errorMessage.includes("phone")) {
+        setError("phone", {
+          type: "manual",
+          message: "رقم الهاتف هذا مستخدم من قبل",
+        });
+        return;
+      }
+
+      setError("email", {
+        type: "manual",
+        message: "حدث خطأ ما، يرجى المحاولة مرة أخرى",
+      });
+    }
   };
+
   return (
     <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
       <CustomInputField label="Name" id="name" placeholder="Enter your name" register={register("name")} error={errors.name} />

@@ -1,9 +1,8 @@
-
 import axios from 'axios';
 
 const axiosClient = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL,
-    headers: {
+  baseURL: import.meta.env.VITE_BASE_URL,
+  headers: {
     "Content-Type": "application/json",
   },
 });
@@ -18,8 +17,7 @@ axiosClient.interceptors.request.use(
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
-export default axiosClient
+
+export default axiosClient;
