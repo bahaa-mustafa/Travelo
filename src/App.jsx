@@ -75,7 +75,7 @@ const PropertyDetails = lazy(() =>
 const Mapp = lazy(() => import("./components/HotelDetail/map.jsx"));
 import VerifyPasswordCode from './Pages/Auth/VerifyPasswordCode';
 import { Toaster } from "react-hot-toast";
-import { timer } from '/assets/icons/timer.png';
+import  timer  from '/assets/icons/timer.png';
 
 // loader
 const Loader = () => (

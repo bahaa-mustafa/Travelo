@@ -4,32 +4,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import CustomInputField from "../../../../components/common/CustomInputField";
 import { z } from "zod";
 import { registerHotel } from "../../../../api/authApi";
+import Swal from "sweetalert2";
 
 const signUpHotelSchema = z
   .object({
-    hotelName: z
-      .string()
-      .min(3, { message: "Hotel name must be at least 3 characters long" }),
-    fullAddress: z
-      .string()
-      .min(5, { message: "Full address must be at least 5 characters long" }),
-    responsibleName: z.string().min(3, {
-      message: "Responsible person's name must be at least 3 characters long",
-    }),
-    phone: z
-      .string()
-      .min(10, { message: "Phone number must be at least 10 characters long" }),
-    country: z.string().min(2, { message: "Country is required" }),
-    adminEmail: z.email({ message: "Invalid email address" }),
-    password: z
-      .string()
-      .min(8, { message: "Password must be at least 8 characters long" }),
-    confirmPassword: z.string().min(8, {
-      message: "Confirm password must be at least 8 characters long",
-    }),
-    policy: z.boolean().refine((value) => value, {
-      message: "You must agree to the terms and conditions",
-    }),
+    hotelName: z.string().min(3),
+    fullAddress: z.string().min(5),
+    responsibleName: z.string().min(3),
+    phone: z.string().min(10),
+    country: z.string().min(2),
+    adminEmail: z.string().email(),
+    password: z.string().min(8),
+    confirmPassword: z.string().min(8),
+    policy: z.boolean().refine((val) => val),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
@@ -38,50 +25,48 @@ const signUpHotelSchema = z
 
 export default function SignUpHotelForm() {
   const navigate = useNavigate();
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    mode: "onChange",
+  const { register, handleSubmit, setError, formState: { errors } } = useForm({
     resolver: zodResolver(signUpHotelSchema),
-    defaultValues: {
-      hotelName: "",
-      fullAddress: "",
-      responsibleName: "",
-      phone: "",
-      country: "",
-      adminEmail: "",
-      password: "",
-      confirmPassword: "",
-      policy: false,
-    },
+    mode: "onChange",
   });
 
   const onSubmit = async (data) => {
-  try {
-    await registerHotel({
-      hotelId: 0,
-      hotelName: data.hotelName,
-      fullHotelAddress: data.fullAddress,
-      responsiblePersonName: data.responsibleName,
-      phoneNumber: data.phone,
-      country: data.country,
-   adminEmail: data.adminEmail,
-      password: data.password,
-      confirmPassword: data.confirmPassword,
-    });
+    try {
+      const payload = {
+        hotelId: 0,
+        hotelName: data.hotelName,
+        fullHotelAddress: data.fullAddress,
+        responsiblePersonName: data.responsibleName,
+        phoneNumber: data.phone,
+        country: data.country,
+        adminEmail: data.adminEmail,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+      };
 
-    navigate("/login");
-  } catch (err) {
-    console.log(err.response?.data);
-    alert("Error: " + JSON.stringify(err.response?.data));
-  }
-};
+      await registerHotel(payload);
 
-  const handleLogin = () => {
-    navigate("/Login");
+      Swal.fire({
+        icon: "success",
+        title: "Registration Successful!",
+        text: "Redirecting to login...",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
+      setTimeout(() => navigate("/login"), 2000);
+    } catch (err) {
+      const backendErrors = err.response?.data;
+      const errorMessage = typeof backendErrors === "string" ? backendErrors : JSON.stringify(backendErrors);
+
+      if (errorMessage.toLowerCase().includes("email") || errorMessage.toLowerCase().includes("username")) {
+        setError("adminEmail", { type: "manual", message: "هذا البريد الإلكتروني مسجل بالفعل أو غير صالح" });
+      } else if (errorMessage.toLowerCase().includes("phone")) {
+        setError("phone", { type: "manual", message: "رقم الهاتف هذا مستخدم من قبل" });
+      } else {
+        setError("adminEmail", { type: "manual", message: "حدث خطأ ما، يرجى المحاولة مرة أخرى" });
+      }
+    }
   };
 
   return (
