@@ -41,7 +41,7 @@ export default function SignUpTouristForm() {
         phoneNumber: data.phone,
         password: data.password,
         confirmPassword: data.confirmPassword,
-        clientUri: "http://localhost:5173",
+        clientUri: import.meta.env.VITE_FRONTEND_URL,
       };
 
       await registerTourist(payload);
