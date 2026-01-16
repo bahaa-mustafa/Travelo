@@ -37,7 +37,7 @@ const ForgetPassword = () => {
         ClientUri: import.meta.env.VITE_FRONTEND_URL + "verify-password",
       });
 
-      toast.success("Verification message sent. check your email.");
+      toast.success("check your email.");
       navigate("/");
     } catch (error) {
       const message = error.response?.data?.message;

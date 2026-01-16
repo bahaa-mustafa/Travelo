@@ -23,9 +23,7 @@ import Feedback from "./components/feedback/Feedback.jsx";
 
 // lazy pages
 const Home = lazy(() => import("./Pages/Home/Home.jsx"));
-const SignUp = lazy(() => import("./Pages/Auth/SignUp.jsx"));
 const SignUPTourist = lazy(() => import("./Pages/Auth/SignUPTourist.jsx"));
-const SignUPHotel = lazy(() => import("./Pages/Auth/SignUPHotel.jsx"));
 const Login = lazy(() => import("./Pages/Auth/Login.jsx"));
 const ForgetPassword = lazy(() => import("./Pages/Auth/ForgetPassword.jsx"));
 const ResetPassword = lazy(() => import("./Pages/Auth/ResetPassword.jsx"));
@@ -151,9 +149,9 @@ const App = () => {
     },
 
     // auth
-    { path: "signup", element: <SignUp /> },
-    { path: "signupt", element: <SignUPTourist /> },
-    { path: "signuph", element: <SignUPHotel /> },
+    // { path: "signup", element: <SignUp /> },
+    { path: "signup", element: <SignUPTourist /> },
+    // { path: "signuph", element: <SignUPHotel /> },
     { path: "login", element: <Login /> },
     { path: "forget-password", element: <ForgetPassword /> },
     { path: "reset-password", element: <ResetPassword /> },
