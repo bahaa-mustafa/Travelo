@@ -53,7 +53,6 @@ const CitiesGrid = ({ filters }) => {
 
     return matchSearch && matchHotels;
   });
-
   if (loading) {
     return (
       <p className="text-center text-gray-500 py-24">Loading cities...</p>

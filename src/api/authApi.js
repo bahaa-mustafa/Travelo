@@ -22,10 +22,6 @@ export const forgetPassword = (data) =>
     email: data.email,
   });
 
-// ================= Change Password =================
-export const changePassword = (data) =>
-  API.patch("/api/Auth/change-password", data);
-
 // ================= Verify Code =================
 export const verifyCode = (data) =>
   axios.post('/Auth/verify-code', data);

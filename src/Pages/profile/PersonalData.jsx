@@ -9,13 +9,41 @@ import { useState } from 'react'
 
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import { changePassword } from '../../api/authApi';
 
 
   
 const PersonalData = () => {
-  const [value, setValue] = useState()
+  const [value, setValue] = useState();
+  const [open, setOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
 const [date, setDate] = useState(new Date("1997-06-17"));
-  return (
+const handleChangePassword = async () => {
+  if (!currentPassword || !newPassword) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+    await changePassword({
+      currentPassword,
+      newPassword,
+    });
+
+    alert("Password changed successfully");
+    setOpen(false);
+    setCurrentPassword("");
+    setNewPassword("");
+  } catch (error) {
+    alert(
+      error.response?.data?.message || "Failed to change password"
+    );
+  }
+};
+  
+return (
     <>
       {/* Header */}
        <div className="h-full pb-6 ">
@@ -31,12 +59,26 @@ const [date, setDate] = useState(new Date("1997-06-17"));
             <p className="text-sm text-gray-500 mt-1">
               Real-time information and activities of your prototype.
             </p>
+            
           </div>
+          
         </div>
-        <button className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors">
-          <FaCamera size={18} />
-          Edit
-        </button>
+        <div className="flex flex-col items-end gap-2">
+  <button className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors">
+    <FaCamera size={18} />
+    Edit
+  </button>
+
+  <button
+    onClick={() => setOpen(true)}
+    className="px-5 lg:px-3 py-1  rounded bg-[#29bbac] main-font  font-medium text-[15px] lg:text-[15px]"
+  >
+    Change Password
+  </button>
+  
+</div>
+
+
       </div>
 
       {/* Form */}
@@ -178,7 +220,51 @@ const [date, setDate] = useState(new Date("1997-06-17"));
           </button>
         </div>
       </form>
+
 </div>
+{open && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-opacity-20">
+    <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl relative">
+      <h2 className="text-xl font-semibold mb-4 text-gray-800">
+        Change Password
+      </h2>
+
+      <div className="grid grid-cols-1 gap-4">
+        <input
+          type="password"
+          placeholder="Current Password"
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+        />
+
+        <input
+          type="password"
+          placeholder="New Password"
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+        />
+
+        <div className="flex justify-end gap-3 mt-4">
+          <button
+            onClick={() => setOpen(false)}
+            className="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-100"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleChangePassword}
+            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
     </>
   );
 };
