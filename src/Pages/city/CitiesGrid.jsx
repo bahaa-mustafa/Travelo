@@ -39,7 +39,15 @@ const CitiesGrid = ({ filters }) => {
       .then((response) => {
         console.log("cities:");
         console.log(response.data.data);
-        
+        let res = response.data.data;
+        res.forEach((element) => {
+          element.imgUrl = element.imgUrl.replace(
+            "http://traveloo.runasp.net/",
+            "https://travelo-proxy.onrender.com/img/",
+          );
+        });
+        console.log(res);
+
         setCities(response.data.data);
       })
       .catch((err) => console.error(err))
@@ -57,9 +65,7 @@ const CitiesGrid = ({ filters }) => {
     return matchSearch && matchHotels;
   });
   if (loading) {
-    return (
-      <p className="text-center text-gray-500 py-24">Loading cities...</p>
-    );
+    return <p className="text-center text-gray-500 py-24">Loading cities...</p>;
   }
 
   return (
@@ -73,7 +79,7 @@ const CitiesGrid = ({ filters }) => {
           <Link
             key={city.id}
             to={`/cities/${city.name.toLowerCase()}`}
-            state={{id: city.id}}
+            state={{ id: city.id }}
             className="rounded-xl overflow-hidden shadow hover:shadow-xl transition"
           >
             <img
@@ -83,10 +89,13 @@ const CitiesGrid = ({ filters }) => {
             />
 
             <div className="p-4">
-              <h3 className="text-xl font-bold flex justify-between">{city.name} <span className="text-sm text-gray-400 bg-gray-700/10 px-3 items-center text-center py-1 rounded-full font-light">{city.country}</span></h3>
-              <p className="text-sm text-gray-500">
-                {city.description}
-              </p>
+              <h3 className="text-xl font-bold flex justify-between">
+                {city.name}{" "}
+                <span className="text-sm text-gray-400 bg-gray-700/10 px-3 items-center text-center py-1 rounded-full font-light">
+                  {city.country}
+                </span>
+              </h3>
+              <p className="text-sm text-gray-500">{city.description}</p>
             </div>
           </Link>
         ))}
@@ -94,6 +103,5 @@ const CitiesGrid = ({ filters }) => {
     </section>
   );
 };
-
 
 export default CitiesGrid;
