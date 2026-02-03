@@ -3,11 +3,17 @@ import axiosClient from "../../../../axiosClient";
 
 const CityHero = ({ cityId, id }) => {
  const [imgUrl, setImgUrl] = useState("");
+//  const [city, setcity] = useState([])
 
   useEffect(() => {
-    axiosClient.get(`/api/cities/${id}`).then((response) => {
-      // console.log("city", response.data);
-      setImgUrl(response.data.coverImage);
+    axiosClient.get(`/api/City/${id}`).then((response) => {
+      // setcity(response.data.data)
+       let bgImg = response.data.data.imgUrl.replace(
+            "http://traveloo.runasp.net/",
+            "https://travelo-proxy.onrender.com/img/",
+          );
+      console.log("city", response.data);
+      setImgUrl(bgImg);
     });
   }, []);
 
