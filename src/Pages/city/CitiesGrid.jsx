@@ -35,9 +35,12 @@ const CitiesGrid = ({ filters }) => {
 
   useEffect(() => {
     axiosClient
-      .get("/api/cities")
+      .get("/api/City")
       .then((response) => {
-        setCities(response.data);
+        console.log("cities:");
+        console.log(response.data.data);
+        
+        setCities(response.data.data);
       })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -74,15 +77,15 @@ const CitiesGrid = ({ filters }) => {
             className="rounded-xl overflow-hidden shadow hover:shadow-xl transition"
           >
             <img
-              src={city.heroImage}
+              src={city.imgUrl}
               alt={city.name}
               className="h-60 w-full object-cover"
             />
 
             <div className="p-4">
-              <h3 className="text-xl font-bold">{city.name}</h3>
+              <h3 className="text-xl font-bold flex justify-between">{city.name} <span className="text-sm text-gray-400 bg-gray-700/10 px-3 items-center text-center py-1 rounded-full font-light">{city.country}</span></h3>
               <p className="text-sm text-gray-500">
-                {city.hotelsCount} Hotels • {city.restaurantsCount} Restaurants
+                {city.description}
               </p>
             </div>
           </Link>
