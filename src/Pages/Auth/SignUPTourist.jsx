@@ -5,9 +5,15 @@ import { Logo } from "./components/Logo";
 import { AuthContainer } from "./components/AuthContainer";
 import SideImg from "./components/SideImg";
 import SignUpTouristForm from "./components/forms/SignUpTouristForm";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
+
 
 export default function SignUPTourist() {
+  const{isAuth} = useAuth()
+  if(isAuth){
+    return <Navigate to="/" replace />;
+  }
   return (
     <AuthContainer>
       <div className="flex justify-center gap-5 xl:gap-50">

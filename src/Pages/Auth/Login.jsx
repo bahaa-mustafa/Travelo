@@ -3,7 +3,7 @@ import facebook from "/assets/images/facebook-icon.png";
 import google from "/assets/images/google-icon.png";
 import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/authApi";
 import { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
@@ -12,7 +12,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { login } = useAuth();
+  const { login, isAuth } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -26,13 +26,17 @@ export default function Login() {
 
       // localStorage.setItem("token", res.data.token);
       // console.log(res.data.data);
-      
+
       login(res.data.data.token);
       navigate("/");
     } catch (err) {
       alert("Invalid email or password");
     }
   };
+
+  if (isAuth) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <section className="h-screen flex items-center justify-center main-font">

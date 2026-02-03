@@ -4,10 +4,15 @@ import google from "/assets/images/google-icon.png";
 import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { resetPassword } from "../../api/authApi";
+import { useAuth } from "../../contexts/AuthContext";
 
 const ResetPassword = () => {
+   const { isAuth } = useAuth();
+    if(isAuth){
+      return <Navigate to="/" replace />;
+    }
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

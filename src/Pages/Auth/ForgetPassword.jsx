@@ -4,12 +4,13 @@ import google from "/assets/images/google-icon.png";
 import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
 import { FaChevronLeft } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axiosClient from "../../../axiosClient";
 import toast from "react-hot-toast";
+import { useAuth } from "../../contexts/AuthContext";
 
 const forggetPasswordSchema = z.object({
   email: z
@@ -19,6 +20,10 @@ const forggetPasswordSchema = z.object({
 });
 
 const ForgetPassword = () => {
+  const { isAuth } = useAuth();
+  if(isAuth){
+    return <Navigate to="/" replace />;
+  }
   const navigate = useNavigate();
 
   const {
