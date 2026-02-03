@@ -8,11 +8,15 @@ import Logo from "/assets/icons/GG.png";
 
 import LanguagesModal from "../../components/Search/LanguagesModal";
 import CurrencyModal from "../../components/Search/CurrencyModal";
-import { ShoppingCart } from "lucide-react";
-import Cities from '../../Pages/city/Cities';
+import { LogOut, ShoppingCart, User } from "lucide-react";
+import Cities from "../../Pages/city/Cities";
+import { useAuth } from "../../contexts/AuthContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const { logout, isAuth } = useAuth();
+  const [openUser, setOpenUser] = useState(false);
 
   // Modal states (NEW)
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -190,12 +194,32 @@ const Navbar = () => {
             >
               <ShoppingCart />
             </NavLink>
+            {isAuth ? (
+              <div className="relative">
+                <button
+                  className="bg-[#29bbac] p-2 rounded-full"
+                  onClick={() => setOpenUser(!openUser)}
+                >
+                  <User size={25} color="#fff" />
+                  {openUser && (
+                    <div className="absolute  -bottom-3 right-[30%] w-0 h-0 border-l-10 border-l-transparent border-r-10 border-r-transparent border-b-10 border-b-[#29bbac] z-10"></div>
+                  )}
+                </button>
+                {openUser && (
+                  <section className="absolute z-20 bg-white px-5 pt-1 pb-3 right-[-60%] border border-[#29bbac] rounded-md mt-3">
+                    <Link to="profile/personal-data">Profile</Link>
+                    <button onClick={logout} className="flex gap-1 items-center" >logout <LogOut size={13}/></button>
 
-            <NavLink to="login">
-              <button className="px-5 lg:px-3 py-1  rounded bg-[#29bbac] main-font  font-medium text-[18px] lg:text-[20px]">
-                Log in
-              </button>
-            </NavLink>
+                  </section>
+                )}
+              </div>
+            ) : (
+              <NavLink to="login">
+                <button className="px-5 lg:px-3 py-1  rounded bg-[#29bbac] main-font  font-medium text-[18px] lg:text-[20px]">
+                  Log in
+                </button>
+              </NavLink>
+            )}
           </div>
         </div>
 

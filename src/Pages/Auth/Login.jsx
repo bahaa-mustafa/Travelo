@@ -6,11 +6,14 @@ import logo from "/assets/icons/GG.png";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/authApi";
 import { useState } from "react";
+import { useAuth } from "../../contexts/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const { login } = useAuth();
+
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -21,7 +24,10 @@ export default function Login() {
         rememberMe: true,
       });
 
-      localStorage.setItem("token", res.data.token);
+      // localStorage.setItem("token", res.data.token);
+      // console.log(res.data.data);
+      
+      login(res.data.data.token);
       navigate("/");
     } catch (err) {
       alert("Invalid email or password");
@@ -40,7 +46,12 @@ export default function Login() {
                 <p className="text-4xl lg:text-6xl logo-font">Travel</p>
                 <img src={logo} className="w-12.5 h-11.5" alt="logo" />
               </div>
-              <Link to={"/"} className="text-gray-500 font-semibold hover:text-gray-600 lg:pe-40">Back to Home</Link>
+              <Link
+                to={"/"}
+                className="text-gray-500 font-semibold hover:text-gray-600 lg:pe-40"
+              >
+                Back to Home
+              </Link>
             </div>
 
             <h2 className="text-4xl font-bold text-[#112211] mb-2">Login</h2>
@@ -100,7 +111,10 @@ export default function Login() {
 
             <p className="mt-6 text-sm">
               Don’t have an account
-              <Link to="/signup" className="text-[#29bbac] font-medium ms-1 hover:text-[#1e9189]">
+              <Link
+                to="/signup"
+                className="text-[#29bbac] font-medium ms-1 hover:text-[#1e9189]"
+              >
                 Sign up
               </Link>
             </p>
