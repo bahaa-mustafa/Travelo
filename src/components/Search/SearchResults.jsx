@@ -37,7 +37,7 @@ const SearchResults = () => {
     const fetchHotels = async () => {
       try {
         const res = await axiosClient.get(`/hotel/all`);
-        console.log(res.data);
+        // console.log(res.data);
         
 
         // فلترة حسب المدينة

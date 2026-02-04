@@ -40,11 +40,11 @@ const CityHotelsPreview = ({ cityId }) => {
     axiosClient
       .get("/hotel/all")
       .then((response) => {
-        console.log(response);
+        // console.log(response);
         const filteredHotels = response.data.filter(
           (hotel) => hotel.cityId !== parseInt(cityId)
         );
-        console.log(filteredHotels);
+        // console.log(filteredHotels);
         setHotels(filteredHotels);
       })
       .catch((error) => {

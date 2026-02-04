@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { searchHotels } from "../../redux/Slice/Hotel/hotelThunks";
 
 export default function HotelDetailPage1() {
+  console.log("search page rendered");
+  
    const dispatch = useDispatch();
   const { results, loading, error } = useSelector(
     (state) => state.hotel

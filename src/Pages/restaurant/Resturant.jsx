@@ -13,6 +13,8 @@ import { useParams } from "react-router-dom";
 
 
 const Restaurant = () => {
+  console.log("restaurant page rendered");
+  
   const {cityId} = useParams();
   
   return (

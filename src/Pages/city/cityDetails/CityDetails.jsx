@@ -9,6 +9,8 @@ function CityDetails() {
 
   const{state} = useLocation();
   const id = state?.id;
+  console.log("city details rendered");
+  
 
   return (
     <>

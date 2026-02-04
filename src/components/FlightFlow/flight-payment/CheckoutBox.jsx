@@ -28,11 +28,11 @@ export default function FlightCheckoutBox({ flight }) {
       cardDetails: data.cardDetails,
     }));
 
-    console.log("Booking completed:", {
-      ...bookingData,
-      ...data,
-      flight,
-    });
+    // console.log("Booking completed:", {
+    //   ...bookingData,
+    //   ...data,
+    //   flight,
+    // });
 
     alert("Booking completed successfully!");
   };

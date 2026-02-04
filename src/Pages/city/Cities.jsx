@@ -11,6 +11,8 @@ function Cities() {
     search: initialSearch,
     minHotels: "",
   });
+  console.log("city page rendered");
+  
 
   return (
     <>

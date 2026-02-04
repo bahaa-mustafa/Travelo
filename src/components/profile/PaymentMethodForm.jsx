@@ -63,13 +63,13 @@ const PaymentMethodForm = ({isOpen ,onClose}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         // هنا يمكنك إرسال البيانات إلى API
-        console.log({
-            cardholderName,
-            cardNumber,
-            expiry,
-            cvc,
-            cardType
-        });
+        // console.log({
+        //     cardholderName,
+        //     cardNumber,
+        //     expiry,
+        //     cvc,
+        //     cardType
+        // });
         alert('Payment method added successfully!');
         
     };

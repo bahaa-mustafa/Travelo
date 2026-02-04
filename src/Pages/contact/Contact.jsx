@@ -4,6 +4,8 @@ import call from "../../assets/icons/call.png";
 import { User, Mail, Phone, MessageSquare } from "lucide-react";
 
 function Contact() {
+  console.log("contact page rendered");
+  
   return (
     <section className="min-h-screen flex items-center justify-center main-font
                         border border-gray-400/30 rounded-2xl mx-9 my-14">

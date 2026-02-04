@@ -1,7 +1,7 @@
 import {  FaRegHeart } from "react-icons/fa";
 
 const HotelCard = ({hotel}) => {
-    console.log(hotel);
+    // console.log(hotel);
     
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">

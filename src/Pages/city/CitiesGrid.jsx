@@ -37,8 +37,8 @@ const CitiesGrid = ({ filters }) => {
     axiosClient
       .get("/api/City")
       .then((response) => {
-        console.log("cities:");
-        console.log(response.data.data);
+        // console.log("cities:");
+        // console.log(response.data.data);
         let res = response.data.data;
         res.forEach((element) => {
           element.imgUrl = element.imgUrl.replace(
@@ -46,7 +46,7 @@ const CitiesGrid = ({ filters }) => {
             "https://travelo-proxy.onrender.com/img/",
           );
         });
-        console.log(res);
+        // console.log(res);
 
         setCities(response.data.data);
       })

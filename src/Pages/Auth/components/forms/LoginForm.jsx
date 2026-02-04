@@ -35,7 +35,7 @@ export default function LoginForm() {
   });
 
   const onSubmit = (data) => {
-    console.log({ ...data });
+    // console.log({ ...data });
   };
 
   const handleSelectUserType = (type) => {

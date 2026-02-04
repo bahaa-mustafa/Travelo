@@ -8,6 +8,8 @@ import FeatureHotel from "./FeatureHotelSection/FeatureHotel";
 import HowItWork from "./HowItWorkSection/HowItWork";
 
 const Home = () => {
+  console.log("Home page rendered");
+  
   return (
    <>
    

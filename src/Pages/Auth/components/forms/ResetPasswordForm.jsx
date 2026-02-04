@@ -31,7 +31,7 @@ export default function ResetPasswordForm() {
   });
 
   const onSubmit = (data) => {
-    console.log({ ...data });
+    // console.log({ ...data });
   };
 
   return (

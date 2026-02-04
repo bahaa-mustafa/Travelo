@@ -64,7 +64,7 @@ function CheckoutForm() {
   });
 
   const onSubmit = (data) => {
-    console.log("FORM DATA:", data);
+    // console.log("FORM DATA:", data);
     // data.paymentOption
     // data.anythingElseLater
   };

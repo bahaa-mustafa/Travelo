@@ -16,7 +16,7 @@ const airports = [
 ];
 export default function SearchBar() {
   const location = useLocation();
-  console.log(location.pathname);
+  // console.log(location.pathname);
 
   const navigate = useNavigate();
   const [type, setType] = useState("flights");

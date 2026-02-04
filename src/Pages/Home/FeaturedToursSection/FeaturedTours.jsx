@@ -18,12 +18,14 @@ const FeaturedTours = () => {
   useEffect(() => {
     const getTours = async () => {
       try {
-        const response = await axiosClient.get("/api/tours");
+        // const response = await axiosClient.get("/api/tours");
 
         // console.log(response.data);
         setTours(response.data);
       } catch (error) {
-        console.error(error);
+        // console.error(error);
+        console.log("/api/tours not found");
+        
       }
     };
 

@@ -11,7 +11,7 @@ const FiltersBar = () => {
     const priceOptions = ['0 - 100$', '100 - 500$', '500$+'];
 
     const handleFilterChange = (filterName, value) => {
-        console.log(`Filter changed: ${filterName} to ${value}`);
+        // console.log(`Filter changed: ${filterName} to ${value}`);
         // هنا يتم تحديث حالة الفلترة الرئيسية لجلب البيانات الجديدة
     };
 

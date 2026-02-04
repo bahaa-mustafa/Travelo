@@ -72,7 +72,7 @@ function YourDetailsForm() {
   });
 
   const onSubmit = (data) => {
-    console.log("FORM DATA 👉", data);
+    // console.log("FORM DATA 👉", data);
   };
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

@@ -12,7 +12,7 @@ const CityHero = ({ cityId, id }) => {
             "http://traveloo.runasp.net/",
             "https://travelo-proxy.onrender.com/img/",
           );
-      console.log("city", response.data);
+      // console.log("city", response.data);
       setImgUrl(bgImg);
     });
   }, []);
