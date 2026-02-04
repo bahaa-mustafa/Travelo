@@ -1,48 +1,3 @@
-// import { BotIcon, Send, X } from "lucide-react";
-// import { useRef, useState } from "react";
-
-// export default function AiChatBot() {
-//   const aiRef = useRef(null);
-//   const [isOpen, setIsOpen] = useState(false);
-//     const handleSend = () => {
-//         console.log("send....");
-        
-//     };
-
-//   return (
-//     <div ref={aiRef} className="relative">
-//       {isOpen && (
-//         <div className="absolute bottom-16 right-0 w-[320px] h-105 bg-white rounded-xl shadow-2xl border overflow-hidden">
-//           <div className="bg-[#27A599] text-white px-4 py-3 flex justify-between items-center">
-//             <span className="font-bold">AI Assistant</span>
-//             <button onClick={() => setIsOpen(false)}>
-//               <X size={18} />
-//             </button>
-//           </div>
-
-//           <div className="p-4 text-sm text-gray-600">
-//             {" "}
-//             Hello! How can I help you today?{" "}
-//           </div>
-//           <div className="p-2">
-//             <input type="text" className="w-[75%] border rounded-lg p-2 text-sm absolute bottom-2 left-2" placeholder="Type your message here..." />
-//             <button className="absolute bottom-2 right-2 bg-[#27A599] text-white px-3 py-1 rounded-lg text-sm hover:py-1.5 hover:px-3.5 transition-all text-center items-center" onClick={handleSend}><Send size={28} /></button>
-//           </div>
-//         </div>
-//       )}
-
-//       <button
-//         onClick={() => setIsOpen(!isOpen)}
-//         className="bg-[#27A599] px-5 py-3 rounded-full flex gap-2 items-center text-white font-bold border-4 border-white cursor-pointer shadow-lg hover:scale-105 transition"
-//       >
-//         <BotIcon />
-//         <p>AI</p>
-//       </button>
-//     </div>
-//   );
-// }
-
-
 import { BotIcon, Send, X } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -58,7 +13,6 @@ export default function AiChatBot() {
   const handleSend = async () => {
     if (!message.trim()) return;
 
-    // add user message
     setMessages(prev => [...prev, { from: "user", text: message }]);
     setLoading(true);
     setMessage("");
@@ -71,14 +25,15 @@ export default function AiChatBot() {
         },
         body: JSON.stringify({ text: message })
       });
-      console.log("respone: "+ res);
       
 
       const data = await res.json();
+console.log(data);
+
 
       setMessages(prev => [
         ...prev,
-        { from: "ai", text: data.answer || "Sorry, I couldn't understand." }
+        { from: "ai", text: data || "Sorry, I couldn't understand." }
       ]);
     } catch (error) {
         console.log("erro in ai chat: " + error);
@@ -96,7 +51,7 @@ export default function AiChatBot() {
     <div ref={aiRef} className="relative">
 
       {isOpen && (
-        <div className="absolute bottom-16 right-0 w-[320px] h-[420px] bg-white rounded-xl shadow-2xl border flex flex-col overflow-hidden">
+        <div className="absolute bottom-16 right-0 w-[320px] h-105 bg-white rounded-xl shadow-2xl border flex flex-col overflow-hidden">
 
           {/* Header */}
           <div className="bg-[#27A599] text-white px-4 py-3 flex justify-between items-center">
