@@ -107,7 +107,7 @@ const CityHotelsPreview = ({ cityId, id }) => {
                   />
 
                   <div className="p-4">
-                    <h3 className="font-bold text-lg">{hotel.name}</h3>
+                    <h3 className="font-bold text-lg">{hotel.name.length > 20 ? `${hotel.name.substring(0, 20)}...` : hotel.name}</h3>
                     <div className="flex items-center mt-2 justify-between">
                       <p className="text-sm text-gray-500 ">
                         {hotel.price}$ / night
