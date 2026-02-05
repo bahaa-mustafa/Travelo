@@ -43,7 +43,7 @@ const CityHotelsPreview = ({ cityId, id }) => {
     axiosClient
       .get(`/api/City/${id}/Hotels`)
       .then((response) => {
-        console.log(response.data.data);
+        // console.log(response.data.data);
         // const filteredHotels = response.data.data.filter(
         //   (hotel) => hotel.cityId !== parseInt(cityId)
         // );
@@ -57,7 +57,7 @@ const CityHotelsPreview = ({ cityId, id }) => {
   }, []);
 
   useEffect(() => {
-    if (hotels.length > 0) {
+    if (hotels.length >= 0) {
       setLoading(false);
     }
   }, [hotels]);
@@ -81,7 +81,8 @@ const CityHotelsPreview = ({ cityId, id }) => {
           <SkeletonCard />
           <SkeletonCard />
         </div>
-      ) : (
+      ) : (hotels.length === 0 ? (<p className="text-gray-500">No hotels found for this city.</p>) : (
+
         <Swiper
           modules={[Autoplay, FreeMode]}
           slidesPerView="auto"
@@ -123,6 +124,7 @@ const CityHotelsPreview = ({ cityId, id }) => {
             </SwiperSlide>
           ))}
         </Swiper>
+      )
       )}
     </section>
   );
