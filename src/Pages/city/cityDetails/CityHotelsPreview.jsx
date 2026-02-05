@@ -3,8 +3,11 @@ import { useEffect, useState } from "react";
 import axiosClient from "../../../../axiosClient";
 import { tr } from "zod/v4/locales";
 import SkeletonCard from "./../../../components/common/SkeletonCard";
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, FreeMode } from 'swiper/modules';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode } from "swiper/modules";
+
+import { Rating } from 'primereact/rating';
+        
 
 import "swiper/css";
 import "swiper/css/free-mode";
@@ -33,19 +36,20 @@ import "swiper/css/free-mode";
 //   },
 // ];
 
-const CityHotelsPreview = ({ cityId }) => {
+const CityHotelsPreview = ({ cityId, id }) => {
   const [hotels, setHotels] = useState([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     axiosClient
-      .get("/hotel/all")
+      .get(`/api/City/${id}/Hotels`)
       .then((response) => {
-        // console.log(response);
-        const filteredHotels = response.data.filter(
-          (hotel) => hotel.cityId !== parseInt(cityId)
-        );
+        console.log(response.data.data);
+        // const filteredHotels = response.data.data.filter(
+        //   (hotel) => hotel.cityId !== parseInt(cityId)
+        // );
         // console.log(filteredHotels);
-        setHotels(filteredHotels);
+        // setHotels(filteredHotels);
+        setHotels(response.data.data);
       })
       .catch((error) => {
         console.error("Error fetching hotels:", error);
@@ -78,7 +82,6 @@ const CityHotelsPreview = ({ cityId }) => {
           <SkeletonCard />
         </div>
       ) : (
-        
         <Swiper
           modules={[Autoplay, FreeMode]}
           slidesPerView="auto"
@@ -105,7 +108,15 @@ const CityHotelsPreview = ({ cityId }) => {
 
                   <div className="p-4">
                     <h3 className="font-bold text-lg">{hotel.name}</h3>
-                    <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                    <div className="flex items-center mt-2 justify-between">
+                      <p className="text-sm text-gray-500 ">
+                        {hotel.price}$ / night
+                      </p>
+                      <span className="text-sm text-gray-500 flex gap-1 items-center">
+                        <Rating value={hotel.rating} readOnly cancel={false} />{hotel.reviewsCount}
+
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>
