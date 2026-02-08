@@ -5,11 +5,10 @@ import { Suspense } from "react";
 
 const RootLayout = () => {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
 
-      <main>
-         {/* Suspense component to show a fallback loader while lazy-loaded components are being fetched */}
+      <main className="flex-1">
         <Suspense
           fallback={
             <div
@@ -18,7 +17,7 @@ const RootLayout = () => {
                           h-12 w-12 
                           border-4 
                           border-t-transparent 
-                       border-blue-500"
+                       border-blue-500 m-auto mt-20"
             ></div>
           }
         >
@@ -27,7 +26,7 @@ const RootLayout = () => {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 };
 

@@ -73,7 +73,8 @@ const PropertyDetails = lazy(() =>
 const Mapp = lazy(() => import("./components/HotelDetail/map.jsx"));
 import VerifyPasswordCode from './Pages/Auth/VerifyPasswordCode';
 import { Toaster } from "react-hot-toast";
-import  timer  from '/assets/icons/timer.png';
+import AddCity from "./components/profile/AddCity.jsx";
+// import  timer  from '/assets/icons/timer.png';
 
 // loader
 const Loader = () => (
@@ -164,7 +165,9 @@ const App = () => {
       children: [
         { path: "personal-data", element: <PersonalData /> },
         { path: "payment-account", element: <PaymentAccount /> },
-        { path: "wishlists", element: <WishLists /> },
+        { path: "AddRestaurant", element: <WishLists /> },
+        { path: "AddCity", element: <AddCity /> },
+        
         { path: "reviews", element: <Reviews /> },
         { path: "settings", element: <Settings /> },
         { path: "feedback", element: <Feedback /> },

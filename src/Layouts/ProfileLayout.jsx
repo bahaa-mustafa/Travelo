@@ -119,9 +119,13 @@ export default function ProfileLayout() {
           )}
         </div>
 
-        <NavLink to="/profile/wishlists" className={linkClass}>
+        <NavLink to="/profile/AddRestaurant" className={linkClass}>
           <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
-          Wish Lists
+          Add Restaurants 
+        </NavLink>
+        <NavLink to="/profile/AddCity" className={linkClass}>
+          <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
+          Add City 
         </NavLink>
         <NavLink to="/profile/support" className={linkClass}>
           <img src={settings} alt="Support" className="w-5 h-5 mr-3" />

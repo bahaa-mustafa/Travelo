@@ -57,6 +57,7 @@ export default function SignUpTouristForm() {
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
       // 🔹 التعديل الوحيد هنا 👇
+      
       console.log("STATUS:", err.response?.status);
       console.log("SERVER ERROR DATA:", err.response?.data);
 

@@ -3,10 +3,10 @@ import facebook from "/assets/images/facebook-icon.png";
 import google from "/assets/images/google-icon.png";
 import apple from "/assets/images/apple-icon.png";
 import logo from "/assets/icons/GG.png";
-import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { resetPassword } from "../../api/authApi";
 import { useAuth } from "../../contexts/AuthContext";
+import { useState } from "react";
 
 const ResetPassword = () => {
    const { isAuth } = useAuth();
