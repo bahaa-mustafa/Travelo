@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axiosClient from "../../../../axiosClient";
-import { tr } from "zod/v4/locales";
 import SkeletonCard from "./../../../components/common/SkeletonCard";
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, FreeMode } from 'swiper/modules';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode } from "swiper/modules";
+
+import { Rating } from "primereact/rating";
 
 import "swiper/css";
 import "swiper/css/free-mode";
@@ -33,30 +34,29 @@ import "swiper/css/free-mode";
 //   },
 // ];
 
-const CityHotelsPreview = ({ cityId }) => {
+const CityHotelsPreview = ({ cityId, id }) => {
   const [hotels, setHotels] = useState([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
+    setLoading(true);
     axiosClient
-      .get("/hotel/all")
+      .get(`/api/City/${id}/Hotels`)
       .then((response) => {
-        // console.log(response);
-        const filteredHotels = response.data.filter(
-          (hotel) => hotel.cityId !== parseInt(cityId)
-        );
+        // console.log(response.data.data);
+        // const filteredHotels = response.data.data.filter(
+        //   (hotel) => hotel.cityId !== parseInt(cityId)
+        // );
         // console.log(filteredHotels);
-        setHotels(filteredHotels);
+        // setHotels(filteredHotels);
+        setHotels(response.data.data);
       })
       .catch((error) => {
         console.error("Error fetching hotels:", error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
-  }, []);
-
-  useEffect(() => {
-    if (hotels.length > 0) {
-      setLoading(false);
-    }
-  }, [hotels]);
+  }, [id]);
 
   return (
     <section className="max-w-7xl mx-auto px-10 mt-24">
@@ -77,6 +77,34 @@ const CityHotelsPreview = ({ cityId }) => {
           <SkeletonCard />
           <SkeletonCard />
         </div>
+      ) : hotels.length === 0 ? (
+        <p className="text-gray-500">No hotels found for this city.</p>
+      ) : hotels.length > 3 ? (
+        
+        hotels.map((hotel) => (
+              <Link key={hotel.id} to={`/cities/${cityId}/hotels/${hotel.id}`}>
+                <div className="rounded-xl overflow-hidden shadow hover:shadow-lg transition bg-white">
+                  <img
+                    src={hotel.imageUrl}
+                    alt={hotel.name}
+                    className="h-56 w-full object-cover"
+                  />
+
+                  <div className="p-4">
+                    <h3 className="font-bold text-lg">{hotel.name.length > 20 ? `${hotel.name.substring(0, 20)}...` : hotel.name}</h3>
+                    <div className="flex items-center mt-2 justify-between">
+                      <p className="text-sm text-gray-500 ">
+                        {hotel.price}$ / night
+                      </p>
+                      <span className="text-sm text-gray-500 flex gap-1 items-center">
+                        <Rating value={hotel.rating} readOnly cancel={false} />{hotel.reviewsCount}
+
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+          ))
       ) : (
         
         <Swiper
@@ -104,8 +132,20 @@ const CityHotelsPreview = ({ cityId }) => {
                   />
 
                   <div className="p-4">
-                    <h3 className="font-bold text-lg">{hotel.name}</h3>
-                    <p className="text-sm text-gray-500 mt-2">{hotel.price}</p>
+                    <h3 className="font-bold text-lg">
+                      {hotel.name.length > 20
+                        ? `${hotel.name.substring(0, 20)}...`
+                        : hotel.name}
+                    </h3>
+                    <div className="flex items-center mt-2 justify-between">
+                      <p className="text-sm text-gray-500 ">
+                        {hotel.price}$ / night
+                      </p>
+                      <span className="text-sm text-gray-500 flex gap-1 items-center">
+                        <Rating value={hotel.rating} readOnly cancel={false} />
+                        {hotel.reviewsCount}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>

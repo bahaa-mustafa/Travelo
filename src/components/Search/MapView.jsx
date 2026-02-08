@@ -1,30 +1,40 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, ChevronLeft, ChevronRight, Search, Plus, Minus, List} from "lucide-react";
 import FilterSidebar from "./FilterSidebar";
 import HotelCard from "./HotelCard";
-import { hotels } from "./hotelsData";
 
-const hotelmain = hotels;
-const MapView = ({ onClose }) => {
+const MapView = ({ hotels = [], onClose, isSidebarOpen, setIsSidebarOpen }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [zoom, setZoom] = useState(13);  
 
   // controls
-  const [isFilterOpen, setIsFilterOpen] = useState(true);
+  const [isFilterOpen, setIsFilterOpen] = useState(
+    isSidebarOpen ?? true
+  );
   const [isCardsOpen, setIsCardsOpen] = useState(true);
   const [isMapOpen, setIsMapOpen] = useState(true);
+
+  useEffect(() => {
+    if (typeof isSidebarOpen === "boolean") {
+      setIsFilterOpen(isSidebarOpen);
+    }
+  }, [isSidebarOpen]);
+
+  const filterOpen = typeof isSidebarOpen === "boolean" ? isSidebarOpen : isFilterOpen;
+  const setFilterOpen =
+    typeof setIsSidebarOpen === "function" ? setIsSidebarOpen : setIsFilterOpen;
 
   return (
     <div className="relative w-full h-[calc(100vh-80px)] flex bg-gray-100">
       {/* ================= FILTER TOGGLE BUTTON ================= */}
 
       <button
-        onClick={() => setIsFilterOpen((prev) => !prev)}
+        onClick={() => setFilterOpen((prev) => !prev)}
         className="absolute top-4 left-4 z-30 bg-white p-2 rounded-lg shadow"
       >
         <ChevronLeft
           className={`transition-transform duration-300 ${
-            isFilterOpen ? "rotate-0" : "rotate-180"
+            filterOpen ? "rotate-0" : "rotate-180"
           }`}
         />
       </button>
@@ -32,7 +42,7 @@ const MapView = ({ onClose }) => {
       {/* ================= FILTER SIDEBAR ================= */}
       <div
         className={`relative bg-white border-r transition-all duration-300 ${
-          isFilterOpen ? "w-[320px]" : "w-0 overflow-hidden"
+          filterOpen ? "w-[320px]" : "w-0 overflow-hidden"
         }`}
       >
         <div className="h-full overflow-y-auto p-4">
@@ -44,7 +54,7 @@ const MapView = ({ onClose }) => {
       <button
         onClick={() => setIsCardsOpen((prev) => !prev)}
         className={`absolute top-4 z-30 bg-white p-2 rounded-lg shadow transition-all ${
-          isFilterOpen ? "left-[340px]" : "left-4"
+          filterOpen ? "left-[340px]" : "left-4"
         }`}
       >
         <ChevronLeft
@@ -59,9 +69,9 @@ const MapView = ({ onClose }) => {
         <div className="w-[420px] bg-gray-50 border-r overflow-y-auto p-4">
           {/* Header */}
           <div className="flex items-center justify-between mb-4 gap-3">
-            {!isFilterOpen && (
+            {!filterOpen && (
               <button
-                onClick={() => setIsFilterOpen(true)}
+                onClick={() => setFilterOpen(true)}
                 className="flex items-center gap-2 ml-10 px-2 py-2 border rounded-lg bg-white shadow-sm text-sm hover:bg-gray-50"
               >
                 <List className="w-4 h-4" />
@@ -79,7 +89,7 @@ const MapView = ({ onClose }) => {
 
           {/* Cards */}
           <div className="space-y-4">
-            {hotelmain.map((hotel) => (
+            {hotels.map((hotel) => (
               <HotelCard key={hotel.id} hotel={hotel} viewMode="map" />
             ))}
           </div>

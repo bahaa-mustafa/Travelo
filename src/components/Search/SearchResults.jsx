@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { useLocation, useParams } from "react-router-dom";
 
 import MapView from "./MapView";
 import FilterSidebar from "./FilterSidebar";
 import HotelCard from "./HotelCard";
+import RestaurantCard from "./RestaurantCard";
 import LoadingScreen from "./LoadingPage";
 
 import { ChevronDown, Grid, List } from "lucide-react";
@@ -12,10 +12,17 @@ import axiosClient from "../../../axiosClient";
 
 const SearchResults = () => {
   const { cityId } = useParams();
+  const location = useLocation();
+  const isRestaurants = useMemo(
+    () => location.pathname.includes("/restaurants"),
+    [location.pathname]
+  );
 
   // ===================== STATES =====================
   const [hotels, setHotels] = useState([]);
+  const [restaurants, setRestaurants] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [showMap, setShowMap] = useState(false);
   const [viewMode, setViewMode] = useState("list");
@@ -25,37 +32,46 @@ const SearchResults = () => {
   const ITEMS_PER_PAGE = 9;
   const [currentPage, setCurrentPage] = useState(1);
 
-  const indexOfLastHotel = currentPage * ITEMS_PER_PAGE;
-  const indexOfFirstHotel = indexOfLastHotel - ITEMS_PER_PAGE;
-
-  const currentHotels = hotels.slice(indexOfFirstHotel, indexOfLastHotel);
-
-  const totalPages = Math.ceil(hotels.length / ITEMS_PER_PAGE);
+  const activeItems = isRestaurants ? restaurants : hotels;
+  const indexOfLastItem = currentPage * ITEMS_PER_PAGE;
+  const indexOfFirstItem = indexOfLastItem - ITEMS_PER_PAGE;
+  const currentItems = activeItems.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(activeItems.length / ITEMS_PER_PAGE);
 
   // ===================== FETCH DATA =====================
   useEffect(() => {
-    const fetchHotels = async () => {
+    const fetchItems = async () => {
+      setLoading(true);
+      setError("");
+
       try {
-        const res = await axiosClient.get(`/hotel/all`);
-        // console.log(res.data);
-        
+        const endpoint = isRestaurants ? "/api/Restaurant" : "/api/Hotels";
+        const res = await axiosClient.get(endpoint);
+        const data = res.data?.data ?? res.data ?? [];
 
-        // فلترة حسب المدينة
-        const filteredHotels = res.data.filter(
-          (hotel) => hotel.name === cityId
-        );
-
-        setHotels(filteredHotels);
-        // setHotels(res.data);
-      } catch (error) {
-        console.error("Error fetching hotels:", error);
+        if (isRestaurants) {
+          setRestaurants(Array.isArray(data) ? data : []);
+        } else {
+          setHotels(Array.isArray(data) ? data : []);
+        }
+      } catch (err) {
+        console.error("Error fetching results:", err);
+        setError("Something went wrong while loading results.");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchHotels();
-  }, [cityId]);
+    fetchItems();
+  }, [cityId, isRestaurants]);
+
+  useEffect(() => {
+    setShowMap(false);
+  }, [isRestaurants]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [cityId, isRestaurants]);
 
   // ===================== LOADING =====================
   if (loading) {
@@ -63,7 +79,7 @@ const SearchResults = () => {
   }
 
   // ===================== MAP ONLY VIEW =====================
-  if (showMap) {
+  if (showMap && !isRestaurants) {
     return (
       <MapView
         hotels={hotels}
@@ -80,18 +96,22 @@ const SearchResults = () => {
       {/* ===================== HEADER ===================== */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Explore Hotels in {cityId}
+          {isRestaurants ? "Explore Restaurants" : "Explore Hotels"}
         </h1>
+        <p className="text-sm text-gray-600">
+          {isRestaurants ? "Showing all restaurants" : "Showing all hotels"}
+          {cityId ? ` for ${cityId}` : ""}
+        </p>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-end">
           {/* Sort */}
-          <div className="flex items-center space-x-2">
+          {/* <div className="flex items-center space-x-2">
             <span className="text-sm text-gray-600">Sort by:</span>
             <button className="flex items-center space-x-1 text-sm border border-gray-300 rounded px-3 py-1">
               <span>Top Rated</span>
               <ChevronDown className="w-4 h-4" />
             </button>
-          </div>
+          </div> */}
 
           {/* View Mode */}
           <div className="flex items-center space-x-2">
@@ -119,13 +139,15 @@ const SearchResults = () => {
       {/* ===================== CONTENT ===================== */}
       <div className="flex gap-6">
         {/* Sidebar */}
-        <div className="w-80 shrink-0">
-          <FilterSidebar showMap={showMap} setShowMap={setShowMap} />
-        </div>
+        {/* {!isRestaurants && (
+          <div className="w-80 shrink-0">
+            <FilterSidebar showMap={showMap} setShowMap={setShowMap} />
+          </div>
+        )} */}
 
         {/* Results */}
         <div className="flex-1">
-          {/* Hotels */}
+          {/* Items */}
           <div
             className={
               viewMode === "grid"
@@ -133,10 +155,28 @@ const SearchResults = () => {
                 : "flex flex-col gap-6"
             }
           >
-            {currentHotels.map((hotel) => (
-              <HotelCard key={hotel.id} hotel={hotel} viewMode={viewMode} />
-            ))}
+            {!isRestaurants &&
+              currentItems.map((hotel) => (
+                <HotelCard key={hotel.id} hotel={hotel} viewMode={viewMode} />
+              ))}
+
+            {isRestaurants &&
+              currentItems.map((restaurant) => (
+                <RestaurantCard
+                  key={restaurant.id}
+                  restaurant={restaurant}
+                  viewMode={viewMode}
+                />
+              ))}
           </div>
+
+          {!loading && !error && activeItems.length === 0 && (
+            <p className="text-gray-500 mt-6">
+              {isRestaurants ? "No restaurants found." : "No hotels found."}
+            </p>
+          )}
+
+          {error && <p className="text-red-600 mt-6">{error}</p>}
 
           {/* Pagination */}
           {totalPages > 1 && (

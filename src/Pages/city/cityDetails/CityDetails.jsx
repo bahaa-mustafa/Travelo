@@ -10,6 +10,7 @@ function CityDetails() {
   const{state} = useLocation();
   const id = state?.id;
   console.log("city details rendered");
+  console.log("id:", id);
   
 
   return (
@@ -18,7 +19,7 @@ function CityDetails() {
 
       <CityQuickActions cityId={cityId} />
 
-      <CityHotelsPreview cityId={cityId} />
+      <CityHotelsPreview cityId={cityId} id={id} />
       <CityRestaurantsPreview cityId={cityId} />
     </>
   );

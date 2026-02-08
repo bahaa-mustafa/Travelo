@@ -3,11 +3,15 @@ import React, { useState } from "react";
 import { Heart, MapPin, Wifi, Coffee } from "lucide-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import AddToListPopup from "./AddToListPopup";
+import { Link, useLocation } from "react-router-dom";
 
 const HotelCard = ({ hotel, viewMode }) => {
+  const location = useLocation();
+  const basePath = location.pathname.replace(/\/+$/, "");
+  const detailPath = `${basePath}/${hotel.id}`;
   // ================= SAFE FALLBACKS =================
   const rating = hotel.starRating ?? hotel.rating ?? 0;
-  const reviews = hotel.reviews ?? 0;
+  const reviews = hotel.reviews ?? hotel.reviewsCount ?? 0;
   const price = hotel.price ?? 0;
   const originalPrice = hotel.originalPrice ?? null;
   const features = hotel.features ?? [];
@@ -147,6 +151,11 @@ const HotelCard = ({ hotel, viewMode }) => {
             <p className="text-xs text-gray-500">
               {nights} night • {adults} adults
             </p>
+          </div>
+          <div className="mt-4 ">
+            <Link to={detailPath} className="bg-[#29bbac] text-white px-4 py-2 rounded hover:bg-[#29bbac]/90 transition">
+              View Details
+            </Link>
           </div>
         </div>
       </div>
