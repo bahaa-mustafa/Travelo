@@ -65,6 +65,7 @@ const CityHotelsPreview = ({ cityId, id }) => {
 
         <Link
           to={`/cities/${cityId}/hotels`}
+          state={{ id }}
           className="text-teal-500 font-semibold"
         >
           View All

@@ -18,7 +18,7 @@ const restaurants = [
   },
 ];
 
-const CityRestaurantsPreview = ({ cityId }) => {
+const CityRestaurantsPreview = ({ cityId, id }) => {
   return (
     <section className="bg-gray-50 py-24 mt-24">
       <div className="max-w-7xl mx-auto px-10">
@@ -29,6 +29,7 @@ const CityRestaurantsPreview = ({ cityId }) => {
 
           <Link
             to={`/cities/${cityId}/restaurants`}
+            state={{ id }}
             className="text-teal-500 font-semibold"
           >
             View All

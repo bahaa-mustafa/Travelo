@@ -11,6 +11,12 @@ import { ChevronDown, Grid, List } from "lucide-react";
 import axiosClient from "../../../axiosClient";
 
 const SearchResults = () => {
+  const {state} =useLocation();
+  const id = state?.id;
+  // console.log("id: " + id);
+  // console.log("state: " + JSON.stringify(state));
+  
+
   const { cityId } = useParams();
   const location = useLocation();
   const isRestaurants = useMemo(
@@ -45,7 +51,7 @@ const SearchResults = () => {
       setError("");
 
       try {
-        const endpoint = isRestaurants ? "/api/Restaurant" : "/api/Hotels";
+        const endpoint = isRestaurants ? `/api/City/${id}/Restaurants` : `/api/City/${id}/Hotels`;
         const res = await axiosClient.get(endpoint);
         const data = res.data?.data ?? res.data ?? [];
 

@@ -17,10 +17,10 @@ function CityDetails() {
     <>
       <CityHero cityId={cityId} id={id} />
 
-      <CityQuickActions cityId={cityId} />
+      <CityQuickActions cityId={cityId} id={id} />
 
       <CityHotelsPreview cityId={cityId} id={id} />
-      <CityRestaurantsPreview cityId={cityId} />
+      <CityRestaurantsPreview cityId={cityId} id={id} />
     </>
   );
 }
