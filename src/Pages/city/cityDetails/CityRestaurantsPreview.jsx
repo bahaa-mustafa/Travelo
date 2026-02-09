@@ -73,6 +73,13 @@ const CityRestaurantsPreview = ({ cityId, id }) => {
                     />
                     <div className="p-4">
                       <h3 className="font-bold text-lg">{res.name}</h3>
+                      <p className="text-sm text-gray-500">{(res.description || "").slice(0, 50)}{res.description && res.description.length > 50 ? "..." : ""}</p>
+                      <Link
+                        to={`/cities/${cityId}/restaurants/${res.id}`}
+                        className="text-teal-500 mt-2 inline-block"
+                      >
+                        View Details
+                      </Link>
                     </div>
                   </div>
                 </Link>
