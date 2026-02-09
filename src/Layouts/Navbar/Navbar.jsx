@@ -11,6 +11,7 @@ import CurrencyModal from "../../components/Search/CurrencyModal";
 import { LogOut, ShoppingCart, User } from "lucide-react";
 import Cities from "../../Pages/city/Cities";
 import { useAuth } from "../../contexts/AuthContext";
+import { is } from "zod/v4/locales";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -158,7 +159,7 @@ const Navbar = () => {
           </div>
           <div className="flex items-center justify-end gap-2 lg:gap-8">
             {/* Language */}
-            <div
+            {/* <div
               className="flex items-center md:hidden lg:block cursor-pointer"
               onClick={() => {
                 setActiveTab("language");
@@ -169,10 +170,10 @@ const Navbar = () => {
               <span className="main-font font-medium lg:text-[20px]">
                 {language.code.toUpperCase()}
               </span>
-            </div>
+            </div> */}
 
             {/* Currency */}
-            <button
+            {/* <button
               onClick={() => {
                 setActiveTab("currency");
                 setIsModalOpen(true);
@@ -180,7 +181,8 @@ const Navbar = () => {
               className="main-font font-medium lg:text-[20px] cursor-pointer"
             >
               {currency.code.toUpperCase()}
-            </button>
+            </button> */}
+            {isAuth && (
             <NavLink
               to="/cart"
               className={({ isActive }) =>
@@ -193,7 +195,7 @@ const Navbar = () => {
               }
             >
               <ShoppingCart />
-            </NavLink>
+            </NavLink>)}
             {isAuth ? (
               <div className="relative">
                 <button
