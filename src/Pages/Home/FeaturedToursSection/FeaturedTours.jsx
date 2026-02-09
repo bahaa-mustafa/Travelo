@@ -18,13 +18,13 @@ const FeaturedTours = () => {
   useEffect(() => {
     const getTours = async () => {
       try {
-        // const response = await axiosClient.get("/api/tours");
+        const response = await axiosClient.get("/api/Hotels/featured");
 
-        // console.log(response.data);
-        setTours(response.data);
+        console.log(response.data.data);
+        setTours(response.data.data);
       } catch (error) {
         // console.error(error);
-        console.log("/api/tours not found");
+        console.log("/api/Hotels/featured not found");
         
       }
     };
@@ -42,7 +42,7 @@ const FeaturedTours = () => {
         <div>
           <h2 className="text-2xl lg:text-5xl font-bold main-font">
             {" "}
-            Our Featured Tours
+            Our Featured Hotels
           </h2>
           <p className="my-5 md:my-10 text-gray-500  md:text-[20px]">
             Discover our top-rated destinations, handpicked based on customer
@@ -80,12 +80,12 @@ const FeaturedTours = () => {
               <SwiperSlide key={tour.id}>
                 <FeaturedCards
                   id={tour.id}
-                  title={tour.title}
+                  title={tour.name}
                   Imgsrc={tour.imageUrl}
-                  basePrice={tour.basePrice}
-                  durationInDays={tour.durationInDays}
-                  destinations={tour.destinations}
-                  difficultyLevel="Family"
+                  basePrice={tour.price}
+                  rating={tour.rating}
+                  reviewsCount={tour.reviewsCount}
+                  location={tour.location}
                 />
               </SwiperSlide>
             ))}
