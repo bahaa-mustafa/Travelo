@@ -1,14 +1,50 @@
 import { BotIcon, Send, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function AiChatBot() {
   const aiRef = useRef(null);
+  const messagesEndRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
     { from: "ai", text: "Hello! How can I help you today?" }
   ]);
   const [loading, setLoading] = useState(false);
+  const [typingIndex, setTypingIndex] = useState(null);
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    if (!messages.length) return;
+    const lastIndex = messages.length - 1;
+    const lastMessage = messages[lastIndex];
+    if (lastMessage.from === "ai") {
+      setTypingIndex(lastIndex);
+      setTypedText("");
+    } else {
+      setTypingIndex(null);
+      setTypedText("");
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    if (typingIndex === null) return;
+    const fullText = messages[typingIndex]?.text ?? "";
+    if (!fullText) return;
+    if (typedText.length >= fullText.length) return;
+
+    const timer = setTimeout(() => {
+      setTypedText(fullText.slice(0, typedText.length + 1));
+    }, 20);
+
+    return () => clearTimeout(timer);
+  }, [typingIndex, typedText, messages]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, typedText, loading, isOpen]);
 
   const handleSend = async () => {
     if (!message.trim()) return;
@@ -28,12 +64,12 @@ export default function AiChatBot() {
       
 
       const data = await res.json();
-console.log(data);
+// console.log(data);
 
 
       setMessages(prev => [
         ...prev,
-        { from: "ai", text: data || "Sorry, I couldn't understand." }
+        { from: "ai", text: data.answer || "Sorry, I couldn't understand." }
       ]);
     } catch (error) {
         console.log("erro in ai chat: " + error);
@@ -72,13 +108,16 @@ console.log(data);
                     : "bg-gray-100 text-gray-700"
                 }`}
               >
-                {msg.text}
+                {index === typingIndex && msg.from === "ai"
+                  ? typedText
+                  : msg.text}
               </div>
             ))}
 
             {loading && (
               <div className="text-gray-400 text-xs">AI is typing...</div>
             )}
+            <div ref={messagesEndRef} />
           </div>
 
           {/* Input */}
