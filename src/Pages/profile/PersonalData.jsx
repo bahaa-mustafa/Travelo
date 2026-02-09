@@ -12,6 +12,7 @@ import { MdOutlineWc } from "react-icons/md";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -23,9 +24,6 @@ const PersonalData = () => {
   const [open, setOpen] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [profile, setProfile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [saveSuccess, setSaveSuccess] = useState("");
@@ -39,87 +37,95 @@ const PersonalData = () => {
     address: "",
   });
 
-  useEffect(() => {
-    const token =
-      localStorage.getItem("token") || localStorage.getItem("accessToken");
+  const queryClient = useQueryClient();
+  const token =
+    localStorage.getItem("token") || localStorage.getItem("accessToken");
 
-    if (!token) {
-      setError("Missing auth token.");
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    axiosClient
-      .get("/Auth/Get_User_Profile", {
+  const {
+    data: profile,
+    isLoading: loading,
+    error: profileError,
+  } = useQuery({
+    queryKey: ["profile", token],
+    enabled: !!token,
+    queryFn: async () => {
+      if (!token) {
+        throw new Error("Missing auth token.");
+      }
+      const res = await axiosClient.get("/Auth/Get_User_Profile", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      })
-      .then((res) => {
-        const data = res.data?.data ?? null;
-        setProfile(data);
-        setForm({
-          userName: data?.userName || "",
-          email: data?.email || "",
-          phoneNumber: data?.phoneNumber || "",
-          gender: data?.gender || "",
-          address: data?.address || "",
-        });
-        if (data?.phoneNumber) {
-          setValue(data.phoneNumber);
-        }
-        if (data?.dateOfBirth) {
-          const parsed = new Date(data.dateOfBirth);
-          setDate(Number.isNaN(parsed.getTime()) ? null : parsed);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching profile:", err);
-        setError("Failed to load profile.");
-      })
-      .finally(() => {
-        setLoading(false);
       });
-  }, []);
+      return res.data?.data ?? null;
+    },
+  });
 
-  const handleSave = async (e) => {
-    e.preventDefault();
-    const token =
-      localStorage.getItem("token") || localStorage.getItem("accessToken");
-
-    if (!token) {
-      setSaveError("Missing auth token.");
-      return;
+  useEffect(() => {
+    if (!profile) return;
+    setForm({
+      userName: profile?.userName || "",
+      email: profile?.email || "",
+      phoneNumber: profile?.phoneNumber || "",
+      gender: profile?.gender || "",
+      address: profile?.address || "",
+    });
+    if (profile?.phoneNumber) {
+      setValue(profile.phoneNumber);
     }
+    if (profile?.dateOfBirth) {
+      const parsed = new Date(profile.dateOfBirth);
+      setDate(Number.isNaN(parsed.getTime()) ? null : parsed);
+    } else {
+      setDate(null);
+    }
+  }, [profile]);
 
-    setSaving(true);
-    setSaveError("");
-    setSaveSuccess("");
-
-    try {
-      const payload = {
-        userName: form.userName,
-        email: form.email,
-        phoneNumber: value || form.phoneNumber || "",
-        gender: form.gender || null,
-        address: form.address || null,
-        dateOfBirth: date ? date.toISOString() : null,
-      };
-
+  const updateProfile = useMutation({
+    mutationFn: async (payload) => {
+      if (!token) {
+        throw new Error("Missing auth token.");
+      }
       const res = await axiosClient.patch("/Auth/edit_ProfileData", payload, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-
-      const data = res.data?.data ?? profile;
-      setProfile(data);
+      return res.data?.data ?? null;
+    },
+    onSuccess: (data) => {
+      if (data) {
+        queryClient.setQueryData(["profile", token], data);
+      } else {
+        queryClient.invalidateQueries({ queryKey: ["profile", token] });
+      }
       setSaveSuccess("Profile updated successfully.");
-    } catch (err) {
+    },
+    onError: (err) => {
       console.error("Error updating profile:", err);
-      setSaveError(err.response?.data?.message || "Failed to update profile.");
+      setSaveError(
+        err.response?.data?.message || "Failed to update profile."
+      );
+    },
+  });
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setSaveError("");
+    setSaveSuccess("");
+
+    const payload = {
+      userName: form.userName,
+      email: form.email,
+      phoneNumber: value || form.phoneNumber || "",
+      gender: form.gender || null,
+      address: form.address || null,
+      dateOfBirth: date ? date.toISOString() : null,
+    };
+
+    try {
+      await updateProfile.mutateAsync(payload);
     } finally {
       setSaving(false);
     }
@@ -184,7 +190,12 @@ const PersonalData = () => {
 
         {/* Form */}
         {loading && <p className="text-gray-500 mb-4">Loading...</p>}
-        {error && <p className="text-red-500 mb-4">{error}</p>}
+        {!token && <p className="text-red-500 mb-4">Missing auth token.</p>}
+        {profileError && (
+          <p className="text-red-500 mb-4">
+            {profileError.message || "Failed to load profile."}
+          </p>
+        )}
         {saveError && <p className="text-red-500 mb-4">{saveError}</p>}
         {saveSuccess && <p className="text-green-600 mb-4">{saveSuccess}</p>}
         <form
@@ -269,7 +280,7 @@ const PersonalData = () => {
                   setValue(val);
                   setForm((prev) => ({ ...prev, phoneNumber: val || "" }));
                 }}
-                defaultCountry="EG"
+                // defaultCountry="EG"
               />
             </div>
           </div>
