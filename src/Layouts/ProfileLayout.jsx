@@ -8,10 +8,12 @@ import heart from "/assets/icons/heart.png";
 import luggage from "/assets/icons/Luggage.png";
 import settings from "/assets/icons/settings.png";
 import userCircle from "/assets/icons/user-circle.png";
-import { useState } from "react";
+import { use, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axiosClient from './../../axiosClient';
+import { useAuth } from "../contexts/AuthContext";
 export default function ProfileLayout() {
+  const {logout} = useAuth();
   const [isTripsOpen, setIsTripsOpen] = useState(false);
   const token =
     localStorage.getItem("token") || localStorage.getItem("accessToken");
@@ -185,7 +187,7 @@ export default function ProfileLayout() {
 
           {/* Logout */}
           <div className="mt-auto mb-10">
-            <button className="text-red-500 font-medium flex items-center hover:text-red-600 transition-colors">
+            <button className="text-red-500 font-medium flex items-center hover:text-red-600 transition-colors" onClick={logout}>
               <svg
                 className="w-5 h-5 mr-2"
                 fill="none"
@@ -205,7 +207,7 @@ export default function ProfileLayout() {
           </div>
         </aside>
         {/* Main content */}
-        <main className="mt-[50px] mr-5 flex-1  h-[106vh]  mb-8 ">
+        <main className="mt-12.5 mr-5 flex-1  h-full  mb-8 ">
           <Outlet />
         </main>
       </div>
