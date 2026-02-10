@@ -158,35 +158,39 @@ export default function ProfileLayout() {
               )}
             </div> */}
 
-            <NavLink to="/profile/AddRestaurant" className={linkClass}>
-              <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
-              Add Restaurants
-            </NavLink>
             <NavLink to="/profile/AddCity" className={linkClass}>
               <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
-              Add City
+              City
             </NavLink>
-            <NavLink to="/profile/support" className={linkClass}>
+            <NavLink to="/profile/AddRestaurant" className={linkClass}>
+              <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
+              Restaurants
+            </NavLink>
+            <NavLink to="/profile/addHotel" className={linkClass}>
+              <img src={heart} alt="Wishlist" className="w-5 h-5 mr-3" />
+              Hotels
+            </NavLink>
+            {/* <NavLink to="/profile/support" className={linkClass}>
               <img src={settings} alt="Support" className="w-5 h-5 mr-3" />
               Support
             </NavLink>
             <NavLink to="/profile/reviews" className={linkClass}>
               <img src={comment} alt="Reviews" className="w-5 h-5 mr-3" />
               My Reviews
-            </NavLink>
+            </NavLink> */}
           </nav>
 
           {/* Separator */}
           <div className="my-4 border-t border-gray-300"></div>
 
           {/* Settings */}
-          <NavLink to="/profile/settings" className={linkClass}>
+          {/* <NavLink to="/profile/settings" className={linkClass}>
             <img src={settings} alt="Settings" className="w-5 h-5 mr-3" />
             Settings
-          </NavLink>
+          </NavLink> */}
 
           {/* Logout */}
-          <div className="mt-auto mb-10">
+          <div className=" mb-10">
             <button className="text-red-500 font-medium flex items-center hover:text-red-600 transition-colors" onClick={logout}>
               <svg
                 className="w-5 h-5 mr-2"

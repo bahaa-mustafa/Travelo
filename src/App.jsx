@@ -74,6 +74,7 @@ const Mapp = lazy(() => import("./components/HotelDetail/map.jsx"));
 import VerifyPasswordCode from './Pages/Auth/VerifyPasswordCode';
 import { Toaster } from "react-hot-toast";
 import AddCity from "./components/profile/AddCity.jsx";
+import HotelsAllLists from "./components/profile/HotelsAllLists.jsx";
 // import  timer  from '/assets/icons/timer.png';
 
 // loader
@@ -164,24 +165,25 @@ const App = () => {
       element: <ProfileLayout />,
       children: [
         { path: "personal-data", element: <PersonalData /> },
-        { path: "payment-account", element: <PaymentAccount /> },
+        // { path: "payment-account", element: <PaymentAccount /> },
         { path: "AddRestaurant", element: <WishLists /> },
         { path: "AddCity", element: <AddCity /> },
+        { path: "AddHotel", element: <HotelsAllLists /> },
         
-        { path: "reviews", element: <Reviews /> },
-        { path: "settings", element: <Settings /> },
-        { path: "feedback", element: <Feedback /> },
+        // { path: "reviews", element: <Reviews /> },
+        // { path: "settings", element: <Settings /> },
+        // { path: "feedback", element: <Feedback /> },
         { path: "wishlists/next-trip", element: <MyNextTripDetails /> },
 
-        {
-          path: "trips",
-          children: [
-            { path: "all", element: <AllTrips /> },
-            { path: "active", element: <ActiveTrips /> },
-            { path: "details/:id", element: <Details /> },
-          ],
-        },
-        { path: "support", element: <Support /> },
+        // {
+        //   path: "trips",
+        //   children: [
+        //     { path: "all", element: <AllTrips /> },
+        //     { path: "active", element: <ActiveTrips /> },
+        //     { path: "details/:id", element: <Details /> },
+        //   ],
+        // },
+        // { path: "support", element: <Support /> },
       ],
     },
 

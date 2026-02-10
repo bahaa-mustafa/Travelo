@@ -11,11 +11,9 @@ const WishListsAllLists = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // --- ØªØ¹Ø¯ÙŠÙ„ ---
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState(null);
 
-  // --- Ø¬Ù„Ø¨ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ø·Ø§Ø¹Ù… Ø¹Ù†Ø¯ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØµÙØ­Ø© ---
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
@@ -46,7 +44,6 @@ const WishListsAllLists = () => {
     try {
       const res = await editRestaurant(currentItem.id, currentItem);
 
-      // ØªØ­Ø¯ÙŠØ« Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø¨Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© Ù…Ù† Ø§Ù„Ø³ÙŠØ±ÙØ±
       setRestaurants((prev) =>
         prev.map((r) => (r.id === currentItem.id ? res.data : r))
       );
@@ -72,7 +69,7 @@ const WishListsAllLists = () => {
 
   return (
     <div className="p-6 relative">
-      {/* --- Modal Ø§Ù„Ø¥Ø¶Ø§ÙØ© --- */}
+
       {isOpen && (
         <CreateNewListModal
           setIsOpen={setIsOpen}
@@ -80,7 +77,6 @@ const WishListsAllLists = () => {
             try {
               const res = await addRestaurant(restaurant);
 
-              // Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…Ø·Ø¹Ù… Ø§Ù„Ø¬Ø¯ÙŠØ¯ Ù…Ù† Ø§Ù„Ø³ÙŠØ±ÙØ± Ù…Ø¨Ø§Ø´Ø±Ø©
               setRestaurants((prev) => [...prev, res.data]);
 
               setIsOpen(false);
@@ -92,7 +88,6 @@ const WishListsAllLists = () => {
         />
       )}
 
-      {/* --- Modal Ø§Ù„ØªØ¹Ø¯ÙŠÙ„ --- */}
       {isEditOpen && currentItem && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
           <div className="bg-white p-6 rounded-2xl w-96 shadow-2xl">
