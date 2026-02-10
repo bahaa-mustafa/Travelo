@@ -2,26 +2,34 @@ import React, { useState, useEffect } from "react";
 import plus from "../../assets/icons/plus.svg";
 import CreateNewListModal from "./CreateNewListModal";
 import { Link } from "react-router-dom";
-import { getRestaurants, addRestaurant, editRestaurant, deleteRestaurant } from "../../api/restaurantApi";
+import axiosClient from "../../../axiosClient";
+import { addRestaurant, editRestaurant, deleteRestaurant } from "../../api/restaurantApi";
 
 const WishListsAllLists = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [restaurants, setRestaurants] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // --- تعديل ---
+  // --- ØªØ¹Ø¯ÙŠÙ„ ---
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState(null);
 
-  // --- جلب جميع المطاعم عند تحميل الصفحة ---
+  // --- Ø¬Ù„Ø¨ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ø·Ø§Ø¹Ù… Ø¹Ù†Ø¯ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØµÙØ­Ø© ---
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const res = await getRestaurants();
-         console.log(res.data);
-        setRestaurants(Array.isArray(res.data) ? res.data : res.data.data); // نفترض أن البيانات بداخل data
+        setLoading(true);
+        setError("");
+        const res = await axiosClient.get("/api/Restaurant");
+        const data = res.data?.data ?? res.data ?? [];
+        setRestaurants(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.error(error);
-        alert("Failed to fetch restaurants");
+        console.error(error.response?.data || error.message);
+        setError("Failed to load restaurants.");
+        setRestaurants([]);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -38,7 +46,7 @@ const WishListsAllLists = () => {
     try {
       const res = await editRestaurant(currentItem.id, currentItem);
 
-      // تحديث القائمة بالبيانات الجديدة من السيرفر
+      // ØªØ­Ø¯ÙŠØ« Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø¨Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© Ù…Ù† Ø§Ù„Ø³ÙŠØ±ÙØ±
       setRestaurants((prev) =>
         prev.map((r) => (r.id === currentItem.id ? res.data : r))
       );
@@ -64,7 +72,7 @@ const WishListsAllLists = () => {
 
   return (
     <div className="p-6 relative">
-      {/* --- Modal الإضافة --- */}
+      {/* --- Modal Ø§Ù„Ø¥Ø¶Ø§ÙØ© --- */}
       {isOpen && (
         <CreateNewListModal
           setIsOpen={setIsOpen}
@@ -72,7 +80,7 @@ const WishListsAllLists = () => {
             try {
               const res = await addRestaurant(restaurant);
 
-              // إضافة المطعم الجديد من السيرفر مباشرة
+              // Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…Ø·Ø¹Ù… Ø§Ù„Ø¬Ø¯ÙŠØ¯ Ù…Ù† Ø§Ù„Ø³ÙŠØ±ÙØ± Ù…Ø¨Ø§Ø´Ø±Ø©
               setRestaurants((prev) => [...prev, res.data]);
 
               setIsOpen(false);
@@ -84,7 +92,7 @@ const WishListsAllLists = () => {
         />
       )}
 
-      {/* --- Modal التعديل --- */}
+      {/* --- Modal Ø§Ù„ØªØ¹Ø¯ÙŠÙ„ --- */}
       {isEditOpen && currentItem && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
           <div className="bg-white p-6 rounded-2xl w-96 shadow-2xl">
@@ -128,13 +136,15 @@ const WishListsAllLists = () => {
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        {restaurants.map((res) => (
+        {loading && <p className="text-center col-span-3">Loading...</p>}
+        {!loading && error && <p className="text-center col-span-3 text-red-500">{error}</p>}
+        {!loading && !error && restaurants.map((res) => (
           <div key={res.id} className="group relative">
             {res.img && res.img.length > 0 ? (
               <Link to={`/profile/wishlists/${res.id}`}>
                 <div className={`grid gap-2 ${res.img.length > 1 ? "grid-cols-2" : "grid-cols-1"} mb-[18px]`}>
                   {res.img.map((img, index) => (
-                    <img key={index} src={img} className={`block w-full h-[162px] object-cover ${index === 0 ? 'rounded-tl-2xl' : index === 1 ? 'rounded-tr-2xl' : index === 2 ? 'rounded-bl-2xl' : 'rounded-br-2xl'}`} />
+                    <img key={index} src={img} className={`block w-full h-[162px] object-cover ${index === 0 ? "rounded-tl-2xl" : index === 1 ? "rounded-tr-2xl" : index === 2 ? "rounded-bl-2xl" : "rounded-br-2xl"}`} />
                   ))}
                 </div>
               </Link>
